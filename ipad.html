@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="历史知识地图">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#F1EADA">
+<title>湖北卷历史知识地图 · iPad 版</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Ma+Shan+Zheng&display=swap">
+<style>
+:root{
+  --paper:#F1EADA;
+  --paper2:#FFFDF6;
+  --ink:#141210;
+  --ink2:#4A4238;
+  --ink3:#6B5F4D;
+  --red:#FF4B36;
+  --red-ink:#A32417;
+  --yellow:#FFD23C;
+  --blue:#2F55F0;
+  --pink:#FF9DB4;
+  --mint:#8FE3C0;
+  --sky:#86CDF7;
+  --coral:#FF8F5E;
+  --violet:#C2A6FF;
+  --teal:#7FE0CB;
+  --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --hand:"Ma Shan Zheng","Kaiti SC","STKaiti",cursive;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);
+  font-family:var(--sans);font-size:18px;line-height:1.85;
+  background-color:var(--paper);
+  background-image:
+    repeating-linear-gradient(0deg,rgba(163,146,113,.26) 0 1px,transparent 1px 26px),
+    repeating-linear-gradient(90deg,rgba(163,146,113,.26) 0 1px,transparent 1px 26px);
+  caret-color:var(--red);
+}
+::selection{background:var(--yellow);color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px 96px}
+
+/* ===== 封面 ===== */
+header.top{padding:46px 0 30px;position:relative}
+.cover{position:relative;padding-right:244px}
+h1{
+  margin:0;font-weight:900;line-height:1.06;letter-spacing:-.03em;
+  font-size:clamp(34px,5.6vw,54px);
+}
+h1 .hl{
+  display:inline-block;padding:2px 8px 6px 0;
+  background:linear-gradient(transparent 56%,var(--yellow) 56%,var(--yellow) 94%,transparent 94%);
+}
+.sub{margin:16px 0 0;font-size:15.5px;font-weight:700;color:var(--ink2);letter-spacing:.01em}
+.stamp{
+  position:absolute;right:8px;top:6px;width:224px;height:224px;border-radius:50%;
+  border:3px solid var(--red);color:var(--red-ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:var(--hand);font-size:18px;line-height:1.3;letter-spacing:.02em;
+  transform:rotate(-13deg);opacity:.92;text-align:center;padding:12px;
+  font-weight:400;font-synthesis:none;-webkit-font-smoothing:antialiased;
+}
+.stamp::before{content:"";position:absolute;inset:5px;border:1px solid var(--red);border-radius:50%}
+.stamp span{font-size:18px;font-weight:400;letter-spacing:.01em;white-space:nowrap}
+.stamp .dot{display:inline-block;width:4px;height:4px;border-radius:50%;background:currentColor;font-size:0;margin:0 3.5px 4px;vertical-align:middle}
+.stamp em{display:block;font-style:normal;font-size:17px;font-weight:400;line-height:1.45;letter-spacing:.02em}
+
+ul.facts{display:flex;flex-wrap:wrap;gap:9px;list-style:none;margin:26px 0 0;padding:0}
+ul.facts li{
+  border:2.5px solid var(--ink);background:var(--paper2);
+  box-shadow:3px 3px 0 var(--ink);
+  padding:5px 11px;font-size:14px;font-weight:500;letter-spacing:.01em;
+}
+ul.facts li:nth-child(1){background:var(--yellow)}
+ul.facts li:nth-child(2){background:var(--paper2)}
+ul.facts li:nth-child(3){background:var(--paper2)}
+ul.facts li:nth-child(4){background:var(--mint)}
+ul.facts b{font-weight:900;font-size:15.5px}
+
+/* ===== 工具条 ===== */
+.toolbar{
+  position:sticky;top:0;z-index:30;
+  margin:0 -22px;padding:11px 22px 14px;
+  background:var(--paper);border-bottom:3px solid var(--ink);
+}
+.tbin{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{flex:1 1 250px;min-width:170px;position:relative}
+.search input{
+  width:100%;padding:9px 12px 9px 36px;font-size:15.5px;font-family:var(--sans);font-weight:500;
+  color:var(--ink);background:#fff;
+  border:2.5px solid var(--ink);border-radius:0;outline:none;
+  box-shadow:3px 3px 0 rgba(20,18,16,.85);
+  transition:box-shadow .12s,transform .12s;
+}
+.search input:focus{box-shadow:3px 3px 0 var(--red)}
+.search input::placeholder{color:#6F6250}
+.search::before{
+  content:"";position:absolute;left:14px;top:50%;width:9px;height:9px;
+  border:2px solid var(--ink);border-radius:50%;
+  transform:translateY(-62%);pointer-events:none;
+}
+.search::after{
+  content:"";position:absolute;left:23px;top:50%;width:6px;height:2px;
+  background:var(--ink);transform:rotate(45deg);transform-origin:left center;
+  pointer-events:none;
+}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button.tb{
+  font-family:var(--sans);font-size:14px;font-weight:700;color:var(--ink);
+  background:#fff;border:2.5px solid var(--ink);border-radius:0;
+  box-shadow:3px 3px 0 var(--ink);
+  padding:8px 12px;cursor:pointer;transition:transform .1s,box-shadow .1s,background .1s;
+  white-space:nowrap;
+}
+button.tb:hover{background:var(--yellow)}
+button.tb:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+button.tb#print{background:var(--ink);color:var(--yellow)}
+button.tb#print:hover{background:#000}
+.hint{flex:0 0 auto;font-size:13.5px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
+.hint b{color:var(--ink);font-weight:900;font-size:18px;background:var(--yellow);padding:0 4px;margin-right:3px;box-shadow:2px 2px 0 var(--ink)}
+.progress{
+  height:12px;border:2.5px solid var(--ink);margin-top:12px;overflow:hidden;
+  background-color:#EFE7D2;
+  background-image:repeating-linear-gradient(45deg,rgba(20,18,16,.1) 0 2px,transparent 2px 7px);
+}
+.progress i{
+  display:block;height:100%;width:0;background:var(--red);
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 5px,transparent 5px 10px);
+  transition:width .3s cubic-bezier(.2,.9,.2,1);
+}
+
+/* ===== 目录 ===== */
+nav.catalog{padding:22px 0 6px;display:flex;flex-wrap:wrap;gap:9px}
+nav.catalog a{
+  font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;
+  border:2.5px solid var(--ink);background:var(--paper2);
+  box-shadow:3px 3px 0 var(--ink);
+  padding:5px 10px;transform:rotate(-1deg);
+  transition:transform .12s,box-shadow .12s;
+}
+nav.catalog a:nth-child(2n){transform:rotate(1.1deg)}
+nav.catalog a:nth-child(1){background:var(--yellow)}
+nav.catalog a:nth-child(2){background:var(--mint)}
+nav.catalog a:nth-child(3){background:var(--sky)}
+nav.catalog a:nth-child(4){background:var(--pink)}
+nav.catalog a:nth-child(5){background:var(--coral)}
+nav.catalog a:nth-child(6){background:var(--violet)}
+nav.catalog a:nth-child(7){background:var(--teal)}
+nav.catalog a:nth-child(8){background:var(--red)}
+nav.catalog a:nth-child(9){background:#fff}
+nav.catalog a:hover{transform:translate(-1px,-2px) rotate(0deg);box-shadow:5px 5px 0 var(--ink)}
+nav.catalog a b{font-weight:900;margin-right:5px}
+
+/* ===== 时期块 ===== */
+section.block{
+  margin-top:46px;background:var(--paper2);
+  border:3px solid var(--ink);box-shadow:9px 9px 0 var(--ink);
+  position:relative;scroll-margin-top:104px;
+  --tape:rgba(255,210,60,.82);
+}
+#b2,#b5{--tape:rgba(255,157,180,.82)}
+#b3,#b6{--tape:rgba(134,205,247,.82)}
+#b4,#b7{--tape:rgba(194,166,255,.8)}
+section.block::before{
+  content:"";position:absolute;top:-15px;left:26px;width:104px;height:28px;
+  background:var(--tape);
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.5) 0 6px,transparent 6px 12px);
+  border-left:1px dashed rgba(20,18,16,.22);border-right:1px dashed rgba(20,18,16,.22);
+  transform:rotate(-2.4deg);z-index:2;
+}
+section.block:nth-of-type(even)::before{left:auto;right:36px;transform:rotate(1.8deg)}
+
+.bhead{
+  display:flex;align-items:center;gap:14px;width:100%;
+  padding:14px 20px;background:var(--yellow);
+  border:0;border-bottom:3px solid var(--ink);
+  text-align:left;cursor:pointer;font-family:var(--sans);color:var(--ink);
+}
+#b1 .bhead{background:var(--yellow)}
+#b2 .bhead{background:var(--mint)}
+#b3 .bhead{background:var(--sky)}
+#b4 .bhead{background:var(--pink)}
+#b5 .bhead{background:var(--coral)}
+#b6 .bhead{background:var(--violet)}
+#b7 .bhead{background:var(--teal)}
+.bno{
+  flex:0 0 auto;width:34px;height:34px;display:grid;place-items:center;
+  background:var(--ink);color:#fff;
+  font-size:18px;font-weight:900;line-height:1;
+}
+.btitle{font-size:26px;font-weight:900;letter-spacing:-.01em;margin:0;line-height:1.3}
+.btitle em{font-style:normal;font-weight:700;opacity:.68;padding:0 6px}
+.bera{
+  margin-left:auto;font-family:var(--hand);font-size:19px;letter-spacing:.04em;
+  color:rgba(20,18,16,.78);white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.caret{
+  flex:0 0 auto;width:10px;height:10px;margin-left:12px;
+  border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);
+  transform:rotate(45deg) translateY(-2px);transition:transform .18s;
+}
+.block.closed .caret{transform:rotate(-45deg)}
+.block.closed .body{display:none}
+.bhead:hover{filter:brightness(1.04)}
+.bhead:focus-visible{outline:3px solid var(--blue);outline-offset:-6px}
+
+.body{padding:0}
+.feat{
+  margin:0;padding:15px 22px;font-size:16px;line-height:1.9;color:var(--ink);
+  background:#FFFCEA;border-bottom:2px dashed rgba(20,18,16,.35);
+}
+.feat b{
+  font-weight:900;
+  background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 94%,transparent 94%);
+  padding:0 2px;
+}
+
+.tracks{display:grid;grid-template-columns:1fr 1fr}
+.track{padding:4px 22px 18px}
+.track.cn{border-right:2px dashed rgba(20,18,16,.45)}
+.track h3{
+  display:inline-block;margin:16px 0 10px;padding:12px 16px;
+  font-family:var(--sans);font-size:13.5px;font-weight:900;letter-spacing:.2em;
+  transform:rotate(-1.2deg);border:2px solid var(--ink);
+}
+.track h3 span{
+  font-family:var(--sans);font-size:12.5px;letter-spacing:.04em;font-weight:500;
+  margin-left:6px;opacity:.8;
+}
+.track.cn h3{background:var(--red);color:var(--ink)}
+.track.wd h3{background:var(--blue);color:#fff}
+.track.wd h3 span{opacity:.85}
+
+ul.items{list-style:none;margin:0;padding:0}
+li.item{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:8px 0;font-size:17px;line-height:1.78;color:var(--ink);
+  border-bottom:1px dotted rgba(20,18,16,.3);
+}
+li.item:last-child{border-bottom:0}
+li.item input{
+  appearance:none;-webkit-appearance:none;
+  flex:0 0 auto;width:15px;height:15px;margin:6px 0 0;
+  border:2.5px solid var(--ink);border-radius:0;background:#fff;
+  cursor:pointer;position:relative;
+  transform:rotate(-1.5deg);transition:background .12s;
+}
+li.item input:checked{background:var(--red)}
+li.item input:checked::after{
+  content:"";position:absolute;left:4px;top:0;width:4px;height:9px;
+  border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(42deg);
+  animation:stampIn .22s cubic-bezier(.2,.9,.2,1);
+}
+@keyframes stampIn{
+  0%{transform:rotate(42deg) scale(.2);opacity:0}
+  65%{transform:rotate(42deg) scale(1.25);opacity:1}
+  100%{transform:rotate(42deg) scale(1)}
+}
+li.item span.txt{flex:1 1 auto;min-width:0}
+li.item b{font-weight:900}
+.tag{
+  display:inline-block;font-family:var(--sans);font-size:12.5px;font-weight:700;line-height:1.45;
+  color:var(--ink);background:#fff;border:1.5px solid var(--ink);
+  padding:0 4px;margin-left:5px;vertical-align:1px;white-space:nowrap;
+  box-shadow:1.5px 1.5px 0 rgba(20,18,16,.55);transform:rotate(-1deg);
+}
+.yr{
+  display:inline-block;font-family:var(--sans);font-size:12.5px;font-weight:900;
+  color:var(--yellow);background:var(--ink);
+  padding:0 5px;margin-left:5px;white-space:nowrap;
+  transform:rotate(-1.5deg);vertical-align:1px;
+}
+li.item.hide{display:none}
+
+.anchor{
+  position:relative;margin:14px 20px 22px;padding:15px 18px 16px;
+  background:#FFEFAF;border:2.5px solid var(--ink);
+  box-shadow:5px 5px 0 var(--ink);transform:rotate(-.5deg);
+  font-size:14px;line-height:1.8;color:var(--ink);
+}
+.anchor::before{
+  content:"";position:absolute;top:-11px;left:50%;margin-left:-34px;
+  width:68px;height:20px;background:rgba(255,157,180,.85);
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.5) 0 5px,transparent 5px 10px);
+  transform:rotate(2.5deg);border-left:1px dashed rgba(20,18,16,.2);
+}
+.anchor b{font-family:var(--hand);font-size:20px;color:var(--red-ink);letter-spacing:.04em}
+.anchor i{font-style:normal;color:var(--ink3)}
+
+/* ===== 地方史 / 附录 ===== */
+section.special{
+  margin-top:46px;background:var(--paper2);
+  border:3px solid var(--ink);box-shadow:9px 9px 0 var(--ink);
+  position:relative;scroll-margin-top:104px;
+}
+section.special::before{
+  content:"";position:absolute;top:-15px;right:30px;width:96px;height:27px;
+  background:rgba(255,210,60,.85);
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.5) 0 6px,transparent 6px 12px);
+  transform:rotate(2.2deg);z-index:2;
+}
+#app::before{background:rgba(255,157,180,.85)}
+.shead{padding:16px 20px 14px;border-bottom:3px solid var(--ink)}
+#hb .shead{background:var(--red)}
+#app .shead{background:var(--yellow)}
+.shead h2{font-size:27px;margin:0;font-weight:900;letter-spacing:-.01em}
+.shead h2 em{
+  display:inline-block;font-style:normal;font-family:var(--sans);
+  font-size:12.5px;font-weight:900;letter-spacing:.12em;
+  background:var(--ink);color:var(--yellow);padding:2px 7px;margin-left:10px;
+  transform:rotate(-2deg) translateY(-3px);
+}
+.shead p{margin:9px 0 0;font-size:14.5px;line-height:1.8;color:var(--ink);opacity:.86}
+.sbody{padding:4px 20px 16px}
+.sbody ul.items{columns:1}
+.num{
+  font-family:var(--hand);font-size:18px;color:var(--red-ink);flex:0 0 auto;
+  width:20px;margin-top:5px;text-align:right;font-weight:400;
+}
+
+.tmpl{padding:14px 20px 4px}
+.tmpl h3{
+  display:inline-block;margin:20px 0 8px;padding:12px 16px;
+  font-size:17px;font-weight:900;letter-spacing:.02em;
+  background:var(--ink);color:var(--yellow);transform:rotate(-.8deg);
+}
+.tmpl h3 em{
+  font-style:normal;font-size:12.5px;font-weight:500;font-family:var(--sans);
+  letter-spacing:.08em;margin-left:8px;color:#fff;opacity:.75;
+}
+.tmpl p{margin:7px 0;font-size:16px;line-height:1.85;color:var(--ink)}
+.tmpl p b{font-weight:900;background:linear-gradient(transparent 60%,rgba(255,210,60,.85) 60%)}
+.tmpl ol{margin:6px 0 4px;padding-left:24px;font-size:16px;line-height:1.85;color:var(--ink)}
+.tmpl ol li{margin:5px 0}
+.tmpl ol li b{font-weight:900}
+.tmpl ol li::marker{font-weight:900;color:var(--red-ink)}
+.verbs{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 4px}
+.verbs span{
+  font-size:13.5px;border:2px solid var(--ink);background:#fff;
+  padding:4px 9px;color:var(--ink);box-shadow:2px 2px 0 var(--ink);
+}
+.verbs span b{color:var(--red-ink);font-size:12.5px;font-weight:900;margin-right:4px}
+
+footer.end{
+  margin-top:58px;padding-top:20px;border-top:3px solid var(--ink);
+  font-size:14px;line-height:1.9;color:var(--ink2);
+}
+footer.end b{color:var(--ink);font-weight:900}
+footer.end p{margin:6px 0}
+
+/* ===== 宽屏 ===== */
+@media (min-width:960px){
+  .sbody ul.items{columns:2;column-gap:32px}
+  .sbody li.item{break-inside:avoid}
+  .tmpl ul.items{columns:2;column-gap:32px}
+  .tmpl li.item{break-inside:avoid}
+}
+
+/* ===== 手机 ===== */
+@media (max-width:760px){
+  body{font-size:17.5px;background-size:24px 24px}
+  .wrap{padding:0 14px 74px}
+  header.top{padding:30px 0 20px}
+  .cover{padding-right:0}
+  h1{font-size:34.5px}
+  .sub{font-size:14px}
+  .stamp{position:static;width:122px;height:122px;margin-top:18px;transform:rotate(-9deg)}
+  .stamp span{font-size:14px}
+  .stamp .dot{width:3px;height:3px;margin:0 2px 3px}
+  .stamp em{font-size:13.5px}
+  ul.facts{gap:7px;margin-top:18px}
+  ul.facts li{padding:4px 9px;font-size:13px;box-shadow:2px 2px 0 var(--ink)}
+  ul.facts b{font-size:14px}
+  .toolbar{margin:0 -14px;padding:9px 14px 11px}
+  .btns{gap:6px;width:100%}
+  button.tb{flex:1 1 auto;padding:7px 8px;font-size:13.5px;box-shadow:2px 2px 0 var(--ink)}
+  nav.catalog{flex-wrap:nowrap;overflow-x:auto;padding-bottom:16px;scrollbar-width:none;gap:8px}
+  nav.catalog::-webkit-scrollbar{display:none}
+  nav.catalog a{flex:0 0 auto}
+  section.block,section.special{box-shadow:5px 5px 0 var(--ink)}
+  section.block::before{width:80px;height:24px;top:-13px;left:18px}
+  section.block:nth-of-type(even)::before{right:18px}
+  .bhead{break-after:avoid;break-inside:avoid;padding:12px 16px;gap:10px;flex-wrap:wrap;position:relative;padding-right:34px}
+  .bno{width:32px;height:32px;font-size:17px}
+  .btitle{font-size:21.5px}
+  .btitle em{font-size:17px;padding:0 3px}
+  .bera{margin-left:0;width:100%;font-size:17px;order:3}
+  .caret{position:absolute;right:14px;top:20px;margin:0}
+  .feat{padding:12px 16px;font-size:15.5px}
+  .tracks{grid-template-columns:1fr}
+  .track{padding:2px 16px 14px}
+  .track.cn{border-right:0;border-bottom:2px dashed rgba(20,18,16,.45);padding-bottom:16px}
+  .track h3{margin:14px 0 8px}
+  .anchor{margin:12px 16px 18px;padding:13px 14px 14px;font-size:13.5px;box-shadow:4px 4px 0 var(--ink)}
+  .anchor b{font-size:18px}
+  .shead{padding:14px 16px 12px}
+  .shead h2{font-size:23.5px}
+  .sbody{padding:2px 16px 14px}
+  .tmpl{padding:12px 16px 2px}
+  .tmpl h3{font-size:15.5px}
+  li.item{font-size:17px;padding:9px 0}
+  .num{margin-top:7px;width:18px;font-size:15.5px}
+}
+
+
+/* ===== 记忆条 ===== */
+.memo{
+  margin:0 20px 16px;padding:13px 16px 12px;
+  border:2.5px solid var(--ink);background:#EAF6EE;
+  box-shadow:4px 4px 0 rgba(20,18,16,.8);
+}
+.memo .k{
+  display:inline-block;background:var(--ink);color:var(--yellow);
+  font-size:12.5px;font-weight:900;letter-spacing:.14em;padding:1px 7px;margin-bottom:7px;
+}
+.memo .mn{margin:0 0 8px;font-family:var(--hand);font-size:20.5px;line-height:1.55;color:var(--ink)}
+.memo .cf{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.8;color:var(--ink2)}
+.memo .cf li{position:relative;padding-left:13px}
+.memo .cf li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;background:var(--ink)}
+.memo .cf b{color:var(--red-ink);font-weight:900;margin-right:3px}
+
+/* ===== 时间轴速背 ===== */
+.tl{margin:16px 20px 4px;border:2.5px solid var(--ink);background:#fff;box-shadow:4px 4px 0 rgba(20,18,16,.85)}
+.tl-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:8px 13px;background:var(--ink);color:#fff}
+.tl-h b{font-family:var(--sans);font-size:13.5px;font-weight:900;letter-spacing:.14em;color:var(--yellow)}
+.tl-h i{font-style:normal;font-size:12.5px;color:#fff;opacity:.82}
+.tl-chain{
+  margin:0;padding:8px 13px;background:var(--paper2);
+  border-bottom:2px dashed rgba(20,18,16,.45);
+  font-family:var(--hand);font-size:18px;line-height:1.6;color:var(--ink);
+}
+.tl-list{list-style:none;margin:0;padding:8px 6px 6px;columns:2;column-gap:20px}
+.tl-list li{
+  display:grid;grid-template-columns:80px minmax(100px,auto) 1fr;align-items:baseline;gap:0 9px;
+  padding:4px 8px;border-bottom:1px dashed rgba(20,18,16,.16);
+  font-size:14.5px;line-height:1.6;break-inside:avoid;
+}
+.tl-list li:last-child{border-bottom:0}
+.tl-list .t{font-family:var(--sans);font-size:14px;font-weight:700;line-height:1.6;letter-spacing:0;
+  font-variant-numeric:tabular-nums;font-feature-settings:"tnum";color:var(--red-ink);white-space:nowrap}
+.tl-list .ev{font-size:14.5px;font-weight:900;line-height:1.6;white-space:nowrap}
+.tl-list .pt{font-size:14px;line-height:1.6;color:var(--ink2)}
+
+@media (max-width:900px){
+  .tl{margin:12px 12px 2px}
+  .tl-chain{font-size:17px;padding:7px 11px}
+  .tl-list{columns:1;padding:6px 4px}
+  .tl-list li{grid-template-columns:86px 1fr;padding:6px 8px;font-size:14.5px}
+  .tl-list .t{grid-row:1/3;font-size:14.5px}
+  .tl-list .ev{font-size:15px;white-space:normal}
+  .tl-list .pt{grid-column:2;font-size:14px}
+}
+
+/* ===== 年代尺 ===== */
+.years{
+  margin:24px 0 4px;padding:13px 16px 10px;
+  border:2.5px solid var(--ink);background:var(--paper2);
+  box-shadow:5px 5px 0 var(--ink);
+}
+.years-head{display:flex;align-items:center;gap:10px;margin-bottom:9px;flex-wrap:wrap}
+.years-head .k{
+  background:var(--ink);color:var(--yellow);font-size:12.5px;font-weight:900;
+  letter-spacing:.14em;padding:2px 7px;
+}
+.years-head p{margin:0;font-size:13.5px;color:var(--ink2)}
+.years-row{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px}
+.years-row::-webkit-scrollbar{height:6px}
+.years-row a{
+  flex:0 0 auto;text-decoration:none;color:var(--ink);
+  border:2px solid var(--ink);background:#fff;padding:3px 9px;
+  font-size:13.5px;font-weight:700;white-space:nowrap;box-shadow:2px 2px 0 var(--ink);
+}
+.years-row a b{color:var(--red-ink);font-weight:900;margin-right:4px}
+.years-row a:nth-child(3n){background:var(--yellow)}
+.years-row a:nth-child(4n){background:#EAF6EE}
+.years-row a:hover{background:var(--pink)}
+
+/* ===== 打印 ===== */
+@media print{
+  @page{size:A4;margin:12mm 11mm}
+  body{background:#fff;font-size:10pt;line-height:1.55;color:#000}
+  .wrap{max-width:none;padding:0}
+  .toolbar,nav.catalog,.years,.caret,.stamp,.btns,.search,.hint,.progress{display:none !important}
+  header.top{padding:0 0 8pt;border-bottom:1pt solid #000}
+  .cover{padding-right:0}
+  h1{font-size:19pt;letter-spacing:-.02em}
+  h1 .hl{background:none;padding:0}
+  .sub{font-size:8.6pt;margin-top:4pt}
+  ul.facts{gap:4pt;margin-top:7pt}
+  ul.facts li{border:.6pt solid #000;box-shadow:none;padding:2pt 6pt;font-size:7.8pt}
+  ul.facts b{font-size:8.4pt}
+  section.block,section.special{background:#fff;box-shadow:none;margin-top:10pt;border:.9pt solid #000;break-inside:auto}
+  section.block::before,section.special::before,.anchor::before{display:none}
+  .block.closed .body{display:block}
+  .bhead{background:#fff !important;border-bottom:.9pt solid #000;padding:4pt 7pt;break-after:avoid}
+  .bno{background:#000;color:#fff;width:16pt;height:16pt;font-size:9pt}
+  .btitle{font-size:12.5pt}
+  .bera{font-family:var(--sans);font-size:7.6pt;color:#000}
+  .feat{font-size:8.4pt;background:none;padding:4pt 7pt;border-bottom:.5pt dashed #777;break-after:avoid}
+  .feat b{background:none}
+  .tracks{display:block}
+  .track{padding:0 7pt 3pt}
+  .track.cn{border-right:0;border-bottom:0}
+  .track h3{
+    display:block;background:#fff !important;color:#000 !important;
+    border:0;border-bottom:.6pt solid #000;margin:6pt 0 3pt;padding:0 0 1pt;
+    font-size:8pt;letter-spacing:.14em;transform:none;
+  }
+  .track h3 span{opacity:.7}
+  ul.items{columns:2;column-gap:14pt}
+  li.item{
+    display:block;font-size:8.8pt;line-height:1.5;padding:2pt 0;
+    break-inside:avoid;border-bottom:.4pt dotted #999;
+  }
+  li.item input{display:none}
+  li.item span.txt{display:block}
+  li.item.hide{display:block !important}
+  .tag{border:.5pt solid #000;box-shadow:none;font-size:6.8pt}
+  .yr{background:#000;color:#fff;font-size:6.8pt}
+  .memo{background:#fff;border:.6pt dashed #000;box-shadow:none;margin:4pt 7pt 5pt;padding:4pt 6pt;break-inside:avoid}
+  .memo .k{background:#000;color:#fff;font-size:6.8pt}
+  .memo .mn{font-family:var(--sans);font-size:9pt;margin-bottom:2pt;line-height:1.5}
+  .memo .cf{font-size:7.8pt;line-height:1.5}
+  .anchor{
+    background:#fff;border:.6pt solid #000;box-shadow:none;transform:none;
+    font-size:7.8pt;padding:4pt 7pt;margin:5pt 7pt 7pt;break-inside:avoid;
+  }
+  .tl{background:#fff;border:.6pt solid #000;box-shadow:none;margin:4pt 7pt;break-inside:auto}
+  .tl-h{background:#000;color:#fff;padding:2pt 5pt;border:0}
+  .tl-h b{font-size:7.4pt;color:#fff;letter-spacing:.1em}
+  .tl-h i{display:none}
+  .tl-chain{
+    background:#fff;border-bottom:.4pt dotted #666;padding:2.5pt 5pt;
+    font-family:var(--sans);font-size:7.8pt;line-height:1.5;
+  }
+  .tl-list{columns:2;column-gap:12pt;padding:0}
+  .tl-list li{
+    display:block;border-bottom:.4pt dotted #bbb;padding:1.6pt 0;
+    font-size:7.6pt;line-height:1.45;break-inside:avoid;
+  }
+  .tl-list .t{display:inline;font-family:var(--sans);font-size:7.4pt;font-weight:700;color:#000}
+  .tl-list .t::after{content:"　"}
+  .tl-list .ev{display:inline;font-size:7.6pt}
+  .tl-list .pt{display:inline;font-size:7pt;color:#333}
+  .tl-list .pt::before{content:" · "}
+  .anchor b{font-family:var(--sans);font-size:8.4pt;color:#000}
+  .shead{background:#fff !important;border-bottom:.9pt solid #000;padding:4pt 7pt;break-after:avoid}
+  .shead h2{font-size:12pt}
+  .shead h2 em{background:#000;color:#fff}
+  .shead p{font-size:7.8pt}
+  .sbody{padding:0 7pt 4pt}
+  .sbody ul.items{columns:2;column-gap:14pt}
+  .num{font-size:8pt;width:12pt}
+  .tmpl{padding:4pt 7pt 2pt}
+  .tmpl h3{background:#000;color:#fff;font-size:9pt;margin:8pt 0 4pt;break-after:avoid}
+  .tmpl h3 em{color:#fff}
+  .tmpl p,.tmpl ol{font-size:8.6pt}
+  .tmpl ol li{break-inside:avoid}
+  .verbs span{border:.5pt solid #000;box-shadow:none;font-size:7.4pt;padding:2pt 5pt}
+  footer.end{border-top:.9pt solid #000;font-size:7.6pt}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+}
+
+/* ================= iPad 触屏版覆盖 ================= */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  font-size:19px;line-height:1.95;
+  padding-left:env(safe-area-inset-left);
+  padding-right:env(safe-area-inset-right);
+  -webkit-overflow-scrolling:touch;
+}
+*{touch-action:manipulation}
+.wrap{max-width:1120px;padding:0 26px 130px}
+
+/* 吸顶工具条：加大触控尺寸，避开刘海/状态栏 */
+.toolbar{top:0;padding-top:calc(6px + env(safe-area-inset-top))}
+.tbin{gap:12px}
+.search input{
+  font-size:18px;min-height:48px;padding:10px 14px;
+  border-width:2.5px;box-shadow:3px 3px 0 var(--ink);
+}
+.hint{font-size:15.5px}
+.btns{gap:10px}
+.tb{min-height:46px;padding:0 16px;font-size:16px}
+.progress{height:6px}
+
+/* 目录与年代尺：44pt 触控高度，去掉悬停、只留按压 */
+.years{padding:16px 18px 12px}
+.years-row{gap:10px;-webkit-overflow-scrolling:touch}
+.years-row a{
+  min-height:44px;display:inline-flex;align-items:center;
+  padding:6px 14px;font-size:15px;box-shadow:3px 3px 0 var(--ink);
+}
+.years-row a:active{background:var(--pink);transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+nav.catalog a{min-height:46px;display:flex;align-items:center;font-size:15px;padding:0 14px}
+nav.catalog a:active{background:var(--yellow)}
+
+/* 块头与条目：更大的点击区与字号 */
+.bhead{min-height:70px;padding:12px 20px}
+.btitle{font-size:29px}
+.bno{width:32px;height:32px;font-size:19px}
+.bera{font-size:14px}
+li.item{font-size:18px;line-height:1.9;padding:13px 0;gap:12px}
+li.item input[type=checkbox]{
+  width:24px;height:24px;margin-top:5px;border-width:2.5px;
+}
+li.item span.txt{letter-spacing:.01em}
+.tag{font-size:13px;padding:1px 6px}
+.track h3{font-size:14.5px;padding:12px 16px}
+.track h3 span{font-size:13.5px}
+
+/* 速背表与记法：行距按手臂距离放宽 */
+.tl{margin:18px 20px 6px}
+.tl-h{padding:12px 16px}
+.tl-h b{font-size:14.5px}
+.tl-h i{font-size:13.5px}
+.tl-chain{font-size:19px;padding:12px 16px}
+.tl-list{padding:10px 6px 6px;column-gap:26px}
+.tl-list li{grid-template-columns:78px minmax(108px,auto) 1fr;gap:0 10px;padding:7px 10px;font-size:15px;line-height:1.65}
+.tl-list .t{font-family:var(--sans);font-size:15.5px;font-weight:700}
+.tl-list .ev{font-size:15px}
+.tl-list .pt{font-size:14.5px;line-height:1.65}
+.memo{padding:16px 18px 14px}
+.memo .mn{font-size:23.5px}
+.memo .cf{font-size:15.5px;line-height:1.9}
+.anchor{font-size:15px;padding:16px 18px}
+
+/* 竖屏（≤1080）单列：双轨在平板上会挤成窄条 */
+@media (max-width:1080px){
+  .tracks{grid-template-columns:1fr}
+  .track.cn{border-right:0;border-bottom:2px dashed rgba(20,18,16,.45);padding-bottom:18px}
+  .wrap{padding:0 22px 130px}
+  .tl-list{columns:1}
+  .tl-list li{grid-template-columns:84px 1fr;padding:8px 10px}
+  .tl-list .t{grid-row:1/3;font-size:17px}
+  .tl-list .ev{font-size:16px;white-space:normal}
+  .tl-list .pt{grid-column:2;font-size:14.5px}
+}
+
+/* 横屏宽屏：留白稍大 */
+@media (min-width:1081px){
+  .wrap{padding:0 34px 130px}
+  li.item{font-size:18.5px}
+}
+
+/* 回到顶部 */
+#toTop{
+  position:fixed;right:calc(18px + env(safe-area-inset-right));
+  bottom:calc(20px + env(safe-area-inset-bottom));
+  width:56px;height:56px;border-radius:50%;
+  border:3px solid var(--ink);background:var(--yellow);color:var(--ink);
+  font-size:24.5px;font-weight:900;line-height:1;
+  box-shadow:4px 4px 0 var(--ink);cursor:pointer;z-index:40;
+  display:none;align-items:center;justify-content:center;
+}
+#toTop.on{display:flex}
+#toTop:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+
+@media print{
+  #toTop{display:none !important}
+}
+</style>
+</head>
+<body>
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="wrap">
+
+<!-- ===== 页头 ===== -->
+<header class="top">
+  <div class="cover">
+    <h1><span class="hl">高三历史知识地图</span></h1>
+    <p class="sub">7 个时期块 · 12 个主题段 · 中国与世界双轨对照 · 2027 届·陈彦彤第九轮收尾版</p>
+    <div class="stamp" aria-hidden="true"><span>2027 届<b class="dot">·</b>陈彦彤</span><em>第九轮收尾</em></div>
+  </div>
+  <ul class="facts">
+    <li><b>100</b> 分 / <b>75</b> 分钟</li>
+    <li>单选题 <b>15</b> × 3 分 = <b>45</b> 分</li>
+    <li>非选择题 <b>4</b> 题 = <b>55</b> 分</li>
+    <li>中国史 <b>65–70%</b>　世界史 30–35%</li>
+  </ul>
+</header>
+
+<!-- ===== 工具条 ===== -->
+<div class="toolbar">
+  <div class="tbin">
+    <div class="search">
+      <input id="q" type="search" placeholder="搜考点、年份、人名、制度……" autocomplete="off">
+    </div>
+    <div class="hint" id="hint">已掌握 <b>0</b> / <span id="total">0</span></div>
+    <div class="btns">
+      <button class="tb" id="expand">全部展开</button>
+      <button class="tb" id="collapse">全部收起</button>
+      <button class="tb" id="print">打印</button>
+      <button class="tb" id="reset">重置</button>
+    </div>
+  </div>
+  <div class="progress"><i id="bar"></i></div>
+</div>
+
+<section class="years" aria-label="关键年份速记">
+  <div class="years-head"><span class="k">年代尺</span><p>只放考得最勤的年份，点一下就跳回对应时期块。</p></div>
+  <div class="years-row">
+    <a href="#b1"><b>前221</b>秦统一</a>
+    <a href="#b2"><b>前138</b>张骞通西域</a>
+    <a href="#b2"><b>前60</b>西域都护</a>
+    <a href="#b3"><b>780</b>两税法</a>
+    <a href="#b3"><b>1069</b>王安石变法</a>
+    <a href="#b3"><b>1271</b>元行省</a>
+    <a href="#b4"><b>1405</b>郑和下西洋</a>
+    <a href="#b4"><b>1581</b>一条鞭法</a>
+    <a href="#b4"><b>1689</b>尼布楚条约</a>
+    <a href="#b5"><b>1840</b>鸦片战争</a>
+    <a href="#b5"><b>1861</b>汉口开埠</a>
+    <a href="#b5"><b>1895</b>马关条约</a>
+    <a href="#b5"><b>1901</b>辛丑条约</a>
+    <a href="#b5"><b>1911</b>武昌起义</a>
+    <a href="#b5"><b>1915</b>新文化运动</a>
+    <a href="#b6"><b>1921</b>中共成立</a>
+    <a href="#b6"><b>1937</b>全面抗战</a>
+    <a href="#b7"><b>1949</b>新中国成立</a>
+    <a href="#b7"><b>1954</b>一届人大</a>
+    <a href="#b7"><b>1978</b>十一届三中全会</a>
+    <a href="#b7"><b>1992</b>南方谈话</a>
+    <a href="#b7"><b>2001</b>加入世贸</a>
+  </div>
+</section>
+
+<nav class="catalog">
+  <a href="#b1"><b>①</b>先秦 ｜ 古代文明</a>
+  <a href="#b2"><b>②</b>秦汉魏晋 ｜ 罗马</a>
+  <a href="#b3"><b>③</b>隋唐宋元 ｜ 中古</a>
+  <a href="#b4"><b>④</b>明清 ｜ 近代早期</a>
+  <a href="#b5"><b>⑤</b>1840—1919 ｜ 工业与一战</a>
+  <a href="#b6"><b>⑥</b>1919—1949 ｜ 两战</a>
+  <a href="#b7"><b>⑦</b>1949—今 ｜ 冷战与全球化</a>
+  <a href="#hb"><b>鄂</b>湖北地方史</a>
+  <a href="#app"><b>答</b>答题模板</a>
+</nav>
+
+<!-- ================= ① ================= -->
+<section class="block" id="b1" data-title="先秦 古代文明 夏商周 分封制 宗法制 百家争鸣 希腊 罗马 两河 埃及 印度">
+  <div class="bhead" role="button" tabindex="0">
+    <span class="bno">①</span>
+    <h2 class="btitle">先秦<em>｜</em>古代文明</h2>
+    <span class="bera">约前 3500 — 前 3 世纪</span>
+    <span class="caret">▾</span>
+  </div>
+  <div class="body">
+    <p class="feat"><b>时代特征</b>：中华文明与地中海文明各自独立起源，都在"小国林立 → 走向统一帝国"的路上；思想史上同时出现"轴心突破"——中国百家争鸣、希腊哲学与史学。此块是时空定位的地基，选择题最爱在这里考"制度概念的辨析"。</p>
+    <div class="tracks">
+      <div class="track cn">
+        <h3>中国 <span>先秦</span></h3>
+        <ul class="items">
+          <li class="item"><input type="checkbox" data-k="b1c1"><span class="txt"><b>早期国家</b>　夏（约前 2070，王位世袭取代禅让）、商（内外服制、甲骨文、青铜礼器）、西周（前 1046，分封宗法确立）。</span></li>
+          <li class="item"><input type="checkbox" data-k="b1c2"><span class="txt"><b>分封制</b>　周王把土地与人民分给同姓王族、功臣、先代贵族；层层分封，诸侯承担镇守疆土、随从作战、缴纳贡赋、朝觐述职之责；"封建亲戚，以藩屏周"，形成天子—诸侯—卿大夫—士的等级序列。<span class="tag">选必1</span></span></li>
+          <li class="item"><input type="checkbox" data-k="b1c3"><span class="txt"><b>宗法制</b>　以嫡长子继承制为核心，大宗小宗相对而言；与分封制互为表里，政权与族权结合，形成"家国一体"。</span></li>
+          <li class="item"><input type="checkbox" data-k="b1c4"><span class="txt"><b>礼乐制度</b>　用礼器规格与乐舞等级维护贵族秩序，"礼不下庶人，刑不上大夫"——等级社会的观念外壳。</span></li>
+          <li class="item"><input type="checkbox" data-k="b1c5"><span class="txt"><b>井田制与"工商食官"</b>　土地名义上归王所有，分为公田与私田；手工业、商业由官府垄断；青铜农具极少，生产主要用木石骨蚌器。<span class="tag">选必2</span></span></li>
+          <li class="item"><input type="checkbox" data-k="b1c6"><span class="txt"><b>春秋战国的结构性变动</b>　铁犁牛耕 → 私田开垦、井田瓦解、土地私有确立；诸侯争霸转为兼并；分封宗法破坏，县制出现；"士"阶层崛起，学术下移。</span></li>
+          <li class="item"><input type="checkbox" data-k="b1c7"><span class="txt"><b>商鞅变法</b>（前 356）　废井田、开阡陌，奖励耕织与军功，推行县制，什伍连坐，燔诗书而明法令——秦国富强的制度起点，也是法家治国的完整样板。</span></li>
+          <li class="item"><input type="checkbox" data-k="b1c8"><span class="txt"><b>百家争鸣</b>　儒（孔子"仁"与"礼"、孟子仁政性善、荀子礼法并施性恶）、道（老子无为、庄子齐物）、墨（兼爱、非攻、尚贤、节用）、法（韩非法术势、进化史观、中央集权）。中国思想的源头，与希腊"轴心时代"并峙。</span></li>
+          <li class="item"><input type="checkbox" data-k="b1c9"><span class="txt"><b>文化根脉</b>　中华文化多元一体（中原、燕辽、荆楚、吴越、滇黔）；孔子办私学"有教无类"，整理六经，奠定儒学经典体系。<span class="tag">选必3</span></span></li>
+        </ul>
+      </div>
+      <div class="track wd">
+        <h3>世界 <span>古代文明</span></h3>
+        <ul class="items">
+          <li class="item"><input type="checkbox" data-k="b1w1"><span class="txt"><b>两河流域</b>　苏美尔楔形文字、《吉尔伽美什》、60 进制；《汉谟拉比法典》（前 18 世纪，现存最早的较完整成文法典，宣扬君权神授、确认等级差别）。</span></li>
+          <li class="item"><input type="checkbox" data-k="b1w2"><span class="txt"><b>古埃及</b>　"埃及是尼罗河的赠礼"；法老专制、象形文字、金字塔、太阳历、纸莎草——尼罗河定期泛滥催生的水利型文明。</span></li>
+          <li class="item"><input type="checkbox" data-k="b1w3"><span class="txt"><b>古印度</b>　种姓制度：婆罗门、刹帝利、吠舍、首陀罗，外加"不可接触者"；前 6 世纪佛教兴起（释迦牟尼，众生平等、忍耐顺从），是反婆罗门思潮的产物。</span></li>
+          <li class="item"><input type="checkbox" data-k="b1w4"><span class="txt"><b>希腊城邦</b>　小国寡民、独立自治，公民直接参政。雅典民主三级跳：梭伦（财产等级）→ 克利斯提尼（地域部落、陶片放逐法）→ 伯里克利（公民大会为最高权力机关、抽签任职、发放津贴）。局限：妇女、外邦人、奴隶被排除在外。</span></li>
+          <li class="item"><input type="checkbox" data-k="b1w5"><span class="txt"><b>希腊思想与史学</b>　苏格拉底"认识你自己""美德即知识"；柏拉图理念论与《理想国》；亚里士多德"人是政治动物"、逻辑学；希罗多德《历史》、修昔底德《伯罗奔尼撒战争史》——西方史学之始。</span></li>
+          <li class="item"><input type="checkbox" data-k="b1w6"><span class="txt"><b>波斯与亚历山大</b>　大流士一世推行行省制、修驿道、"国王的耳目"；亚历山大东征（前 334—前 323）建地跨三洲帝国，开启"希腊化时代"。</span></li>
+          <li class="item"><input type="checkbox" data-k="b1w7"><span class="txt"><b>罗马共和国</b>　前 509 年贵族共和：元老院、两名执政官、公民大会；《十二铜表法》（前 450）是成文法的起点；公民法 → 万民法，罗马法是后世大陆法系的源头。</span></li>
+          <li class="item"><input type="checkbox" data-k="b1w8"><span class="txt"><b>文明类型与扩展</b>　大河农耕文明（两河、埃及、印度、中国）vs 海洋工商文明（希腊）；腓尼基字母 → 希腊字母 → 拉丁字母，是字母文字的传播链。</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl">
+      <div class="tl-h"><b>时间轴速背</b><i>遮住右侧，只看年份复述事件</i></div>
+      <p class="tl-chain">「禅让 → 世袭 → 分封宗法 → 诸侯争霸 → 秦制确立｜西方：爱琴 → 城邦 → 雅典民主／罗马共和」</p>
+      <ol class="tl-list"><li><span class="t">原始社会</span><span class="ev">禅让制</span><span class="pt">选贤与能，“天下为公”</span></li><li><span class="t">前 2070</span><span class="ev">夏朝建立</span><span class="pt">王位世袭取代禅让，“家天下”开始；王权与神权结合</span></li><li><span class="t">前 1600</span><span class="ev">商朝建立</span><span class="pt">内外服制；神权与王权相结合</span></li><li><span class="t">前 1046</span><span class="ev">西周建立</span><span class="pt">分封制＋宗法制，血缘与政治结合</span></li><li><span class="t">前 771</span><span class="ev">西周灭亡</span><span class="pt">王室衰微，礼崩乐坏，分封宗法松动</span></li><li><span class="t">前 475</span><span class="ev">战国开始</span><span class="pt">各国变法，中央集权雏形出现</span></li><li><span class="t">前 221</span><span class="ev">秦统一</span><span class="pt">皇帝制度、三公九卿、郡县制——专制主义中央集权确立</span></li><li><span class="t">前 2000</span><span class="ev">爱琴文明</span><span class="pt">克里特文明兴起，前 12 世纪迈锡尼衰落</span></li><li><span class="t">前 800</span><span class="ev">雅典城邦萌芽</span><span class="pt">荷马时代结束，古风时代开始</span></li><li><span class="t">前 594</span><span class="ev">梭伦改革</span><span class="pt">按财产划分等级，民主政治奠基</span></li><li><span class="t">前 508</span><span class="ev">克利斯提尼改革</span><span class="pt">地域部落取代血缘部落，民主政治确立</span></li><li><span class="t">前 509</span><span class="ev">罗马共和国建立</span><span class="pt">元老院＋两名执政官＋公民大会</span></li><li><span class="t">前 450</span><span class="ev">《十二铜表法》</span><span class="pt">罗马第一部成文法，限制贵族任意解释法律</span></li><li><span class="t">前 27</span><span class="ev">罗马帝国建立</span><span class="pt">屋大维首创“元首制”，共和国演变为帝国</span></li></ol>
+    </div>
+        <div class="memo">
+      <span class="k">记法</span>
+      <p class="mn">「封宗礼、井田官；铁牛耕、百家言。」</p>
+      <ul class="cf">
+        <li><b>易混</b>分封 ≠ 郡县：前者血缘世袭、地方自主；后者地域任免、垂直管理。</li>
+        <li><b>易混</b>宗法 ≠ 分封：宗法管继承与族权，分封管权力分配，二者互为表里。</li>
+        <li><b>对比</b>中国"百家"重治世伦理，希腊"哲人"重自然与逻辑——同一"轴心"，两套问题。</li>
+      </ul>
+    </div>
+    <p class="anchor"><b>真题锚点</b>　2022·第 1 题以随州曾侯乙墓漆箱上的二十八星宿图为材料，考"实物与文献互证"。<i>本块其余条目未标年份，避免主观臆断。</i></p>
+  </div>
+</section>
+
+<!-- ================= ② ================= -->
+<section class="block" id="b2" data-title="秦汉魏晋 秦朝 郡县制 汉武帝 察举 九品中正 孝文帝 罗马帝国 罗马法 基督教">
+  <div class="bhead" role="button" tabindex="0">
+    <span class="bno">②</span>
+    <h2 class="btitle">秦汉魏晋<em>｜</em>罗马与早期帝国</h2>
+    <span class="bera">前 3 世纪 — 6 世纪</span>
+    <span class="caret">▾</span>
+  </div>
+  <div class="body">
+    <p class="feat"><b>时代特征</b>：两大帝国几乎同时完成"大一统"——秦汉确立官僚制中央集权，罗马以法律与行省维系庞大疆域；随后都进入长期分裂与民族交融期。此块的核心是<b>制度差异</b>：中国的郡县官僚 vs 罗马的行省法治。</p>
+    <div class="tracks">
+      <div class="track cn">
+        <h3>中国 <span>秦汉魏晋</span></h3>
+        <ul class="items">
+          <li class="item"><input type="checkbox" data-k="b2c1"><span class="txt"><b>秦的统一与制度</b>（前 221）　皇帝制度、三公九卿、郡县制（郡守县令由中央任免，官僚政治取代贵族政治）、统一文字货币度量衡车轨、修驰道直道、筑长城、焚书坑儒；严刑峻法与赋役繁重导致速亡（前 207）。</span></li>
+          <li class="item"><input type="checkbox" data-k="b2c2"><span class="txt"><b>汉初与武帝</b>　郡国并行 → 七国之乱（前 154）；黄老无为、与民休息。武帝：推恩令、设刺史、察举孝廉、中外朝、盐铁官营、均输平准、算缗告缗；"罢黜百家，独尊儒术"（董仲舒：天人感应、大一统），设太学。</span></li>
+          <li class="item"><input type="checkbox" data-k="b2c3"><span class="txt"><b>基层与考核</b>　上计制度（年终考绩）、刺史监察州部、乡里三老掌教化、啬夫掌赋税诉讼、游徼捕盗；法律儒家化：春秋决狱、亲亲得相首匿。<span class="tag">选必1</span></span></li>
+          <li class="item"><input type="checkbox" data-k="b2c4"><span class="txt"><b>农业与贸易</b>　铁犁牛耕普及，代田法、耧车、区种法；重农抑商、盐铁官营；张骞通西域（前 138）、前 60 年设西域都护，丝绸之路贯通；东汉田庄自给自足。<span class="tag">选必2</span></span></li>
+          <li class="item"><input type="checkbox" data-k="b2c5"><span class="txt"><b>儒学正统与宗教</b>　儒学成为选官与教育的内容（太学、五经）；两汉之际佛教传入，东汉本土道教兴起（太平道、五斗米道）。<span class="tag">选必3</span></span></li>
+          <li class="item"><input type="checkbox" data-k="b2c6"><span class="txt"><b>东汉的衰微</b>　光武中兴；外戚宦官交替专权、党锢之祸；察举弊端（"举孝廉，父别居"）；184 年黄巾起义；豪强地主与庄园经济坐大。</span></li>
+          <li class="item"><input type="checkbox" data-k="b2c7"><span class="txt"><b>魏晋门阀</b>　九品中正制（中正官按家世定品，"上品无寒门，下品无势族"）→ 门阀士族政治；220 曹魏代汉，221 蜀、229 吴——三国鼎立；280 西晋统一 → 八王之乱 → 五胡内迁 → 317 东晋；383 淝水之战。</span></li>
+          <li class="item"><input type="checkbox" data-k="b2c8"><span class="txt"><b>北魏孝文帝改革</b>　均田制、俸禄制、三长制、迁都洛阳；易服装、改汉姓、说汉话、通婚姻——民族交融的高潮，为隋唐统一奠定基础。</span></li>
+          <li class="item"><input type="checkbox" data-k="b2c9"><span class="txt"><b>江南开发与文化</b>　北民南迁带来劳动力与技术，江南逐步开发；贾思勰《齐民要术》（现存最早最完整的农书）、祖冲之圆周率、裴秀《禹贡地域图》、王羲之书法、云冈与龙门石窟。</span></li>
+        </ul>
+      </div>
+      <div class="track wd">
+        <h3>世界 <span>罗马与早期帝国</span></h3>
+        <ul class="items">
+          <li class="item"><input type="checkbox" data-k="b2w1"><span class="txt"><b>从共和到帝制</b>　前 27 年屋大维确立"元首制"；行省制治理地方；1—2 世纪地中海成为"内海"；395 年帝国分裂，476 年西罗马灭亡（西欧进入中古）。</span></li>
+          <li class="item"><input type="checkbox" data-k="b2w2"><span class="txt"><b>罗马法演进</b>　《十二铜表法》→ 公民法 → 万民法（前 3 世纪起逐步形成，212 年后与公民法渐趋统一）；212 年卡拉卡拉敕令授予境内自由民公民权。"法律是治国之基"，罗马法是近代西方法律的源头。</span></li>
+          <li class="item"><input type="checkbox" data-k="b2w3"><span class="txt"><b>基督教的国教化</b>　1 世纪产生于巴勒斯坦下层；313 年米兰敕令取得合法地位，4 世纪末（380 年）定为国教；教义与教会组织成型，成为此后西欧的精神主导。</span></li>
+          <li class="item"><input type="checkbox" data-k="b2w4"><span class="txt"><b>波斯帝国</b>　大流士一世：行省与总督、"国王的耳目"、御道驿站、统一铸币（大流克）——早期帝国的治理模板。</span></li>
+          <li class="item"><input type="checkbox" data-k="b2w5"><span class="txt"><b>希腊化世界</b>　亚历山大帝国分裂为托勒密埃及、塞琉古、马其顿；亚历山大里亚成为学术中心（欧几里得《几何原本》）。</span></li>
+          <li class="item"><input type="checkbox" data-k="b2w6"><span class="txt"><b>丝路两端</b>　汉与罗马经安息中转贸易，罗马人称中国为"赛里斯"（丝国）；丝绸西去，玻璃、良马东来。</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl">
+      <div class="tl-h"><b>时间轴速背</b><i>遮住右侧，只看年份复述事件</i></div>
+      <p class="tl-chain">「汉承秦制（中外朝、刺史、察举）→ 魏晋门阀（九品中正）→ 罗马法：公民法 → 万民法」</p>
+      <ol class="tl-list"><li><span class="t">前 202</span><span class="ev">西汉建立</span><span class="pt">汉承秦制；武帝置中朝、设刺史、行察举</span></li><li><span class="t">前 138</span><span class="ev">张骞出使西域</span><span class="pt">丝绸之路的起点</span></li><li><span class="t">前 60</span><span class="ev">西域都护府设立</span><span class="pt">西域正式归属中央政权管辖</span></li><li><span class="t">220</span><span class="ev">东汉灭亡</span><span class="pt">进入三国两晋南北朝，分裂中孕育民族交融</span></li><li><span class="t">220 起</span><span class="ev">九品中正制</span><span class="pt">曹魏创立，中正官按家世定品，“上品无寒门”</span></li><li><span class="t">前 3 世纪起</span><span class="ev">万民法形成</span><span class="pt">罗马扩张后逐步适用于境内一切自由民</span></li><li><span class="t">313</span><span class="ev">米兰敕令</span><span class="pt">基督教取得合法地位</span></li><li><span class="t">395</span><span class="ev">罗马帝国分裂</span><span class="pt">东西分立；476 年西罗马灭亡，西欧进入中世纪</span></li></ol>
+    </div>
+        <div class="memo">
+      <span class="k">记法</span>
+      <p class="mn">「秦立三制，汉承秦制：推恩削藩、刺史监察、中朝分权、盐铁官营。」</p>
+      <ul class="cf">
+        <li><b>易混</b>君主专制 ≠ 中央集权：前者是君权压相权，后者是中央控地方。</li>
+        <li><b>易混</b>察举 ≠ 科举：推荐（看德行名声）→ 考试（看才学）。</li>
+        <li><b>对比</b>罗马公民法重形式、只管罗马公民；万民法重实际、覆盖帝国自由民。</li>
+      </ul>
+    </div>
+    <p class="anchor"><b>真题锚点</b>　2026·第 16 题【水利治理与国家能力】——把都江堰、大运河、治黄这类"工程—制度—国家能力"的链条打通，本块与第 ③ 块是它的取材区。</p>
+  </div>
+</section>
+
+<!-- ================= ③ ================= -->
+<section class="block" id="b3" data-title="隋唐宋元 三省六部 科举 两税法 王安石变法 交子 理学 行省 中古西欧 阿拉伯 日本">
+  <div class="bhead" role="button" tabindex="0">
+    <span class="bno">③</span>
+    <h2 class="btitle">隋唐宋元<em>｜</em>中古文明</h2>
+    <span class="bera">6 — 14 世纪</span>
+    <span class="caret">▾</span>
+  </div>
+  <div class="body">
+    <p class="feat"><b>时代特征</b>：中国进入制度成熟期——三省六部、科举、两税、行省层层叠加，经济重心南移完成；西欧则在封建割据与教会统治中孕育城市自治、王权强化与大学。两条线在此分叉：<b>中国的"集权—官僚"，西欧的"分权—契约"</b>。</p>
+    <div class="tracks">
+      <div class="track cn">
+        <h3>中国 <span>隋唐五代宋元</span></h3>
+        <ul class="items">
+          <li class="item"><input type="checkbox" data-k="b3c1"><span class="txt"><b>隋的制度创设</b>　581 年建、589 年灭陈统一；三省六部（中书草拟、门下审核、尚书执行，六部隶尚书省）；科举（文帝分科考试，炀帝始建进士科）；开凿大运河（以洛阳为中心）；均田制与租庸调。</span></li>
+          <li class="item"><input type="checkbox" data-k="b3c2"><span class="txt"><b>唐前期的治理</b>　贞观之治、开元盛世；政事堂（中书门下）宰相合议；《唐律疏议》为中华法系代表；羁縻府州与安西、北庭都护府；文成公主入藏（641）；遣唐使、鉴真东渡、玄奘西行、设市舶使。</span></li>
+          <li class="item"><input type="checkbox" data-k="b3c3"><span class="txt"><b>唐中后期的转折</b>　755—763 安史之乱 → 藩镇割据、宦官专权、朋党之争；均田制瓦解、庄园发展；780 年<b>两税法</b>（杨炎：按资产征税、分夏秋两征，"惟以资产为宗，不以丁身为本"）——人身依附减弱，税制由人丁转向财产。</span></li>
+          <li class="item"><input type="checkbox" data-k="b3c4"><span class="txt"><b>选官与监察</b>　科举成熟（进士重诗赋、明经重帖经），"取士不问家世"，扩大统治基础；御史台与谏官系统；户籍"大索貌阅"。<span class="tag">选必1</span></span></li>
+          <li class="item"><input type="checkbox" data-k="b3c5"><span class="txt"><b>农业与技术</b>　曲辕犁、筒车；稻麦复种、圩田；经济重心南移（唐中叶后加速，南宋完成，"苏湖熟，天下足"）。<span class="tag">选必2</span></span></li>
+          <li class="item"><input type="checkbox" data-k="b3c6"><span class="txt"><b>佛教中国化</b>　禅宗"顿悟"、天台与华严；韩愈倡"道统"反佛；三教并行 → 宋明理学；唐文化圈（汉字、律令、儒学、佛教）覆盖东亚。<span class="tag">选必3</span></span></li>
+          <li class="item"><input type="checkbox" data-k="b3c7"><span class="txt"><b>北宋集权</b>　960 陈桥兵变；收精兵（禁军）、削实权（文官知州、设通判）、制钱谷（转运使）；二府三司（中书门下、枢密院、三司），参知政事分相权；重文轻武 → 冗官冗兵冗费；"守内虚外"，1005 澶渊之盟。</span></li>
+          <li class="item"><input type="checkbox" data-k="b3c8"><span class="txt"><b>王安石变法</b>（1069）　青苗、募役（免役）、方田均税、农田水利、保甲、将兵、市易诸法；意在富国强兵，因触犯大地主大商人利益、用人不当、执行走样而失败——"变法失败不在目标，而在可行性与执行力"。</span></li>
+          <li class="item"><input type="checkbox" data-k="b3c9"><span class="txt"><b>宋代经济</b>　商品经济繁荣：交子（世界最早的纸币，四川）、夜市早市、坊市界限打破、草市与市镇；海上丝路兴盛（市舶司、泉州、广州）；租佃契约普遍化，人身依附进一步松弛。</span></li>
+          <li class="item"><input type="checkbox" data-k="b3c10"><span class="txt"><b>宋代理学</b>　二程立"天理"，朱熹主张"存天理、灭人欲""格物致知"，《四书章句集注》成为科举教科书；陆九渊"心即理""发明本心"。理学重气节、重塑伦理，也强化了对人的束缚。</span></li>
+          <li class="item"><input type="checkbox" data-k="b3c11"><span class="txt"><b>宋元科技文化</b>　毕昇活字印刷（11 世纪）、指南针用于航海、火药武器；《梦溪笔谈》《营造法式》《洗冤集录》；宋词、话本、风俗画《清明上河图》；书院兴盛。</span></li>
+          <li class="item"><input type="checkbox" data-k="b3c12"><span class="txt"><b>元朝治理</b>　1271 年忽必烈建元；行省制（中央集权的新形式，后世省制之源）、宣政院辖西藏、澎湖巡检司辖台湾、驿站与急递铺；四等人制（蒙古、色目、汉人、南人）；黄道婆改进棉纺织，漕运与海运并举，郭守敬《授时历》。</span></li>
+        </ul>
+      </div>
+      <div class="track wd">
+        <h3>世界 <span>中古文明</span></h3>
+        <ul class="items">
+          <li class="item"><input type="checkbox" data-k="b3w1"><span class="txt"><b>西欧封建制度</b>　封君封臣以土地为纽带、以契约为约束、层层分封，"我的附庸的附庸不是我的附庸"；庄园自给自足，设庄园法庭；基督教会征收什一税，教权与王权长期角力。</span></li>
+          <li class="item"><input type="checkbox" data-k="b3w2"><span class="txt"><b>城市与王权</b>　10—11 世纪城市复兴，市民以金钱赎买或武装暴动争取自治；大学兴起（博洛尼亚、巴黎、牛津）；英法走向等级君主制（1265 英国议会、1302 法国三级会议）——近代议会与市民社会的起点。</span></li>
+          <li class="item"><input type="checkbox" data-k="b3w3"><span class="txt"><b>拜占庭与俄罗斯</b>　查士丁尼编纂《罗马民法大全》，罗马法体系臻于完备；1453 年亡于奥斯曼。基辅罗斯受拜占庭东正教影响；伊凡四世称沙皇、强化农奴制。</span></li>
+          <li class="item"><input type="checkbox" data-k="b3w4"><span class="txt"><b>阿拉伯帝国</b>　7 世纪穆罕默德创伊斯兰教（622 年迁麦地那），8 世纪地跨三洲；东西文化交流的桥梁——印度数字、天文历法、伊本·西那《医典》、《一千零一夜》。</span></li>
+          <li class="item"><input type="checkbox" data-k="b3w5"><span class="txt"><b>东亚的日本与朝鲜</b>　日本 646 年大化改新（中央集权、班田收授），此后进入幕府政治（镰仓、室町、德川），武士阶层与锁国；朝鲜高丽与朝鲜王朝，行科举、用汉字、尊儒学。</span></li>
+          <li class="item"><input type="checkbox" data-k="b3w6"><span class="txt"><b>南亚、非洲与美洲</b>　笈多帝国印度教兴盛，德里苏丹国把伊斯兰教带入印度；东非阿克苏姆、西非加纳—马里—桑海（廷巴克图）；美洲玛雅、阿兹特克、印加（玉米、太阳历、结绳记事）。<i>只记名字 + 一句特征。</i></span></li>
+          <li class="item"><input type="checkbox" data-k="b3w7"><span class="txt"><b>中古世界的整体面貌</b>　多元并存、相对隔绝，但丝绸之路、印度洋贸易、遣唐使使交流从未中断；西欧的城市、大学与王权，为近代转型埋下伏笔。</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl">
+      <div class="tl-h"><b>时间轴速背</b><i>遮住右侧，只看年份复述事件</i></div>
+      <p class="tl-chain">「三省六部 → 科举 → 两税法 → 二府 → 行省：中央集权与选官制度一路加固」</p>
+      <ol class="tl-list"><li><span class="t">581</span><span class="ev">隋朝建立</span><span class="pt">三省六部制定型；科举随后创立（炀帝设进士科）</span></li><li><span class="t">618</span><span class="ev">唐朝建立</span><span class="pt">政事堂宰相合议，三省运行规范化</span></li><li><span class="t">780</span><span class="ev">两税法</span><span class="pt">按资产征税，人身依附减弱，税制由人丁转向财产</span></li><li><span class="t">960</span><span class="ev">北宋建立</span><span class="pt">二府制：中书门下掌行政，枢密院掌军政</span></li><li><span class="t">1069</span><span class="ev">王安石变法</span><span class="pt">青苗、募役、方田均税、保甲——富国强兵</span></li><li><span class="t">1271</span><span class="ev">元朝建立</span><span class="pt">行省制度，地方行政制度的重大变革</span></li><li><span class="t">1279</span><span class="ev">元统一</span><span class="pt">第一个由少数民族建立的大一统王朝</span></li></ol>
+    </div>
+        <div class="memo">
+      <span class="k">记法</span>
+      <p class="mn">「中书取旨、门下封驳、尚书奉行；丁身转资产，夏秋两征。」</p>
+      <ul class="cf">
+        <li><b>易混</b>坊市制（唐，严格分区定时）≠ 街市制（宋，界限打破、夜市草市）。</li>
+        <li><b>易混</b>程朱理学（格物致知）≠ 陆王心学（发明本心、致良知）。</li>
+        <li><b>补充</b>行省不是郡县的放大版：它由中书省派出机构演化，辖区大、军民兼领。</li>
+      </ul>
+    </div>
+    <p class="anchor"><b>真题锚点</b>　2022·第 17 题【古代农书与农业】（14 分）——以农书材料考农业生产与重农政策，正对应本块"农业与技术"；<i>其余条目不标年份。</i></p>
+  </div>
+</section>
+
+<!-- ================= ④ ================= -->
+<section class="block" id="b4" data-title="明清 内阁 军机处 一条鞭法 摊丁入亩 郑和 海禁 文艺复兴 新航路 宗教改革 启蒙运动 工业革命">
+  <div class="bhead" role="button" tabindex="0">
+    <span class="bno">④</span>
+    <h2 class="btitle">明清<em>（至 1840）｜</em>大航海与近代早期</h2>
+    <span class="bera">14 — 19 世纪中</span>
+    <span class="caret">▾</span>
+  </div>
+  <div class="body">
+    <p class="feat"><b>时代特征</b>：同一个时段，两条完全不同的曲线——中国君主专制登顶、白银经济繁荣却走向封闭；西欧经文艺复兴、新航路、宗教改革、启蒙运动，把"人—世界—制度"全部重估。这是全卷分值最高、也最容易被写成流水账的一块，<b>关键在"对比"而不是"罗列"</b>。</p>
+    <div class="tracks">
+      <div class="track cn">
+        <h3>中国 <span>明与清（至 1840）</span></h3>
+        <ul class="items">
+          <li class="item"><input type="checkbox" data-k="b4c1"><span class="txt"><b>明初制度</b>　1368 年建明；1376 年废行省、设三司（布政使、按察使、都指挥使）；1380 年废丞相、权分六部；设锦衣卫、东厂等厂卫特务；八股取士（四书五经、八股文、代圣贤立言），思想被格式化了。</span></li>
+          <li class="item"><input type="checkbox" data-k="b4c2"><span class="txt"><b>内阁与军机处</b>　明成祖设内阁，票拟在内阁、批红在皇帝（或司礼监）——"有宰相之实，无宰相之名"；清雍正设军机处，跪受笔录、上传下达，君主专制达到顶峰；密折制度、文字狱并行。<span class="tag">选必1</span></span></li>
+          <li class="item"><input type="checkbox" data-k="b4c3"><span class="txt"><b>明代经济</b>　高产作物传入（玉米、番薯、马铃薯，明朝后期经海路）；白银货币化；商帮兴起（晋商、徽商）；江南市镇与长途贩运；苏州丝织业出现"机户出资、机工出力"的雇佣关系。</span></li>
+          <li class="item"><input type="checkbox" data-k="b4c4"><span class="txt"><b>赋役改革</b>　1581 年张居正推行<b>一条鞭法</b>：赋役合并、按亩折银、役归于地——人身依附松弛、商品经济被激活；清雍正<b>摊丁入亩</b>，废除人头税，隐匿人口现象大减。</span></li>
+          <li class="item"><input type="checkbox" data-k="b4c5"><span class="txt"><b>明清思想</b>　王阳明心学（致良知、知行合一）；李贽反对"以孔子之是非为是非"；黄宗羲"天下为主，君为客"、顾炎武经世致用（后人概括为"天下兴亡，匹夫有责"）、王夫之的唯物与发展观。仍是传统儒学的内部批判，未形成改造社会的方案。</span></li>
+          <li class="item"><input type="checkbox" data-k="b4c6"><span class="txt"><b>科技与西学</b>　《本草纲目》《农政全书》《天工开物》（"中国 17 世纪的工艺百科全书"）、《徐霞客游记》；利玛窦与徐光启合译《几何原本》。总结性强、实用性强，未走向近代实验科学。<span class="tag">选必3</span></span></li>
+          <li class="item"><input type="checkbox" data-k="b4c7"><span class="txt"><b>清朝的疆域治理</b>　1644 入关；平定准噶尔与大小和卓、设伊犁将军；驻藏大臣与金瓶掣签；1683 收台、1684 设台湾府；雅克萨之战与《尼布楚条约》（1689，划定中俄东段边界，从法律上确认黑龙江、乌苏里江流域属中国）；雍正改土归流；理藩院——多元一体格局定型。</span></li>
+          <li class="item"><input type="checkbox" data-k="b4c8"><span class="txt"><b>海禁与闭关</b>　明初海禁与郑和下西洋（1405—1433，七下西洋，政治宣示、"厚往薄来"，非经济驱动）；清闭关锁国、只留广州十三行。错过的不是一次贸易，而是工业革命的窗口。</span></li>
+          <li class="item"><input type="checkbox" data-k="b4c9"><span class="txt"><b>社会与文化</b>　人口激增（乾隆后破 3 亿）与人地矛盾；宗族与乡约（明太祖"六谕"、康熙"圣谕十六条"）；小说《红楼梦》《三国演义》、1790 徽班进京孕育京剧；《四库全书》修书与禁毁并行。</span></li>
+        </ul>
+      </div>
+      <div class="track wd">
+        <h3>世界 <span>近代早期</span></h3>
+        <ul class="items">
+          <li class="item"><input type="checkbox" data-k="b4w1"><span class="txt"><b>文艺复兴</b>　14—17 世纪始于意大利，人文主义为核心；但丁《神曲》、达·芬奇、米开朗琪罗、拉斐尔、莎士比亚；借"复兴古典"之名，行资产阶级文化之实。</span></li>
+          <li class="item"><input type="checkbox" data-k="b4w2"><span class="txt"><b>新航路开辟</b>　1487 迪亚士抵好望角、1492 哥伦布抵美洲、1497 达伽马抵印度、1519—1522 麦哲伦船队环球；商业革命与价格革命，世界市场雏形出现，殖民扩张随之启动。</span></li>
+          <li class="item"><input type="checkbox" data-k="b4w3"><span class="txt"><b>物种与人口交换</b>　"哥伦布大交换"：美洲的玉米、番薯、马铃薯、烟草流向欧亚非，欧亚的小麦、马牛羊与天花流向美洲；三角贸易（欧洲—非洲—美洲）；印第安人锐减。</span></li>
+          <li class="item"><input type="checkbox" data-k="b4w4"><span class="txt"><b>宗教改革</b>　1517 马丁·路德《九十五条论纲》"因信称义"；加尔文先定论；英国国教。打击教会权威，促进民族国家与资本主义精神。</span></li>
+          <li class="item"><input type="checkbox" data-k="b4w5"><span class="txt"><b>科学革命</b>　哥白尼"日心说"（1543）、伽利略、牛顿《自然哲学的数学原理》（1687）；观察、实验、数学化——近代科学由此诞生。</span></li>
+          <li class="item"><input type="checkbox" data-k="b4w6"><span class="txt"><b>启蒙运动</b>　17—18 世纪，理性为旗：洛克分权与天赋人权、孟德斯鸠三权分立、伏尔泰自由与开明君主、卢梭主权在民与社会契约、亚当·斯密自由市场；为美法革命提供思想武器，"中学西传"也影响了启蒙。</span></li>
+          <li class="item"><input type="checkbox" data-k="b4w7"><span class="txt"><b>三大革命</b>　1640—1688 英国革命与《权利法案》（1689，议会主权、君主立宪）；1776《独立宣言》、1787 宪法（联邦制、三权分立）；1789 法国大革命、《人权宣言》、拿破仑《民法典》。</span></li>
+          <li class="item"><input type="checkbox" data-k="b4w8"><span class="txt"><b>早期殖民扩张</b>　葡西先行、荷英法继起；东印度公司、重商主义；对亚非拉的掠夺，是世界市场形成过程中最不体面也最真实的一面。</span></li>
+          <li class="item"><input type="checkbox" data-k="b4w9"><span class="txt"><b>两次工业革命</b>　18 世纪 60 年代英国起步（珍妮机、1785 瓦特改良蒸汽机、火车）；工厂制、城市化、两大阶级对立，19 世纪中期英国成为"世界工厂"；19 世纪 70 年代第二次工业革命（电力、内燃机、化学、垄断组织），世界市场最终形成。</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl">
+      <div class="tl-h"><b>时间轴速背</b><i>遮住右侧，只看年份复述事件</i></div>
+      <p class="tl-chain">「废丞相 → 设内阁 → 军机处（皇权顶点）｜西方：新航路 → 殖民扩张 → 资产阶级革命 → 工业革命」</p>
+      <ol class="tl-list"><li><span class="t">1368</span><span class="ev">明朝建立</span><span class="pt">1376 废行省设三司、1380 废丞相，永乐设内阁——内阁不是宰相</span></li><li><span class="t">1405</span><span class="ev">郑和下西洋</span><span class="pt">朝贡贸易的政治远航，不以营利为目的</span></li><li><span class="t">1581</span><span class="ev">一条鞭法</span><span class="pt">赋役合并、折银征收，人身控制松弛</span></li><li><span class="t">1644</span><span class="ev">明朝灭亡</span><span class="pt">清军入关；雍正设军机处，君主专制达到顶峰</span></li><li><span class="t">1689</span><span class="ev">《尼布楚条约》</span><span class="pt">划定中俄东段边界</span></li><li><span class="t">1487</span><span class="ev">迪亚士到达好望角</span><span class="pt">绕过非洲西南端</span></li><li><span class="t">1492</span><span class="ev">哥伦布到达美洲</span><span class="pt">西班牙支持，发现“新大陆”</span></li><li><span class="t">1497—1498</span><span class="ev">达·伽马到达印度</span><span class="pt">开辟绕非洲到印度的航路</span></li><li><span class="t">1519—1522</span><span class="ev">麦哲伦船队环球航行</span><span class="pt">证明地圆说</span></li><li><span class="t">1588</span><span class="ev">英国打败无敌舰队</span><span class="pt">西班牙海上霸权衰落</span></li><li><span class="t">1640</span><span class="ev">英国资产阶级革命开始</span><span class="pt">议会与国王矛盾激化</span></li><li><span class="t">1688</span><span class="ev">光荣革命</span><span class="pt">议会胜利，革命结束</span></li><li><span class="t">1689</span><span class="ev">《权利法案》</span><span class="pt">限制王权，君主立宪制确立</span></li><li><span class="t">1765</span><span class="ev">珍妮纺纱机问世</span><span class="pt">工业革命开始；1785 瓦特改良蒸汽机投入使用</span></li></ol>
+    </div>
+        <div class="memo">
+      <span class="k">记法</span>
+      <p class="mn">「明废相设阁，清军机跪奏；一条鞭折银，摊丁入亩废人头。」</p>
+      <ul class="cf">
+        <li><b>易混</b>内阁 ≠ 宰相：无法定地位、无决策权，只"票拟"，批红在皇帝。</li>
+        <li><b>易混</b>一条鞭（并役折银、按亩征银）≠ 摊丁入亩（废人头税、丁银并入田赋）。</li>
+        <li><b>对比</b>郑和（政治宣示、厚往薄来）≠ 新航路（求利、市场驱动）。</li>
+      </ul>
+    </div>
+    <p class="anchor"><b>真题锚点</b>　2026 年材料题【全球市场与区域命运】取材于本块与第 ⑤ 块的世界市场链条；<i>具体题号未核对，暂不标注。</i></p>
+  </div>
+</section>
+
+<!-- ================= ⑤ ================= -->
+<section class="block" id="b5" data-title="1840-1919 鸦片战争 太平天国 洋务运动 戊戌变法 辛亥革命 民族资本主义 第二次工业革命 一战 十月革命">
+  <div class="bhead" role="button" tabindex="0">
+    <span class="bno">⑤</span>
+    <h2 class="btitle">1840—1919<em>｜</em>工业革命、殖民与一战</h2>
+    <span class="bera">19 世纪中 — 20 世纪初</span>
+    <span class="caret">▾</span>
+  </div>
+  <div class="body">
+    <p class="feat"><b>时代特征</b>：世界被工业革命与帝国主义重塑，中国被强行卷入。中国的回应呈"器物 → 制度 → 文化"的递进，每一次都因更深一层的原因而失败。<b>本块是材料题的主战场，答题必须能落到"半殖民地半封建"这条主线上。</b></p>
+    <div class="tracks">
+      <div class="track cn">
+        <h3>中国 <span>晚清与民初</span></h3>
+        <ul class="items">
+          <li class="item"><input type="checkbox" data-k="b5c1"><span class="txt"><b>两次鸦片战争</b>　1840—1842《南京条约》（割香港岛、赔 2100 万银元、五口通商、协定关税）→ 开始沦为半殖民地半封建社会；1856—1860《天津条约》《北京条约》（割九龙司、增开商埠、内河航行权、火烧圆明园）；1861 汉口等地开埠。</span></li>
+          <li class="item"><input type="checkbox" data-k="b5c2"><span class="txt"><b>甲午与瓜分狂潮</b>　1894—1895《马关条约》（割台澎、赔 2 亿两、开沙市重庆等、允许设厂）→ 大大加深；列强由商品输出转向资本输出，掀起瓜分中国的狂潮。</span></li>
+          <li class="item"><input type="checkbox" data-k="b5c3"><span class="txt"><b>八国联军与《辛丑条约》</b>　1900—1901：赔 4.5 亿两、划使馆界、驻兵、禁止反帝 → 完全沦为半殖民地半封建社会；清政府沦为"洋人的朝廷"。</span></li>
+          <li class="item"><input type="checkbox" data-k="b5c4"><span class="txt"><b>太平天国</b>　1851 金田起义、1853 定都天京；《天朝田亩制度》（绝对平均，空想）、《资政新篇》（最早的发展资本主义方案）；1864 失败——农民阶级提不出科学的纲领。</span></li>
+          <li class="item"><input type="checkbox" data-k="b5c5"><span class="txt"><b>洋务运动</b>　19 世纪 60—90 年代，"中体西用""自强""求富"；军事工业（江南制造总局、福州船政局）、民用工业（轮船招商局、汉阳铁厂）、新式学堂（京师同文馆）、派遣留学生、筹建海军。甲午战败标志破产——<b>只学器物、不改制度</b>。</span></li>
+          <li class="item"><input type="checkbox" data-k="b5c6"><span class="txt"><b>戊戌变法</b>　1895 公车上书，1898 百日维新（康有为、梁启超；设议院、兴民权、废八股）；慈禧政变而败。政治实效有限，<b>思想启蒙的意义远大于其本身</b>。</span></li>
+          <li class="item"><input type="checkbox" data-k="b5c7"><span class="txt"><b>辛亥革命</b>　1911.10.10 武昌起义；1912.1.1 中华民国南京临时政府；《中华民国临时约法》（主权在民、三权分立、责任内阁）；1912.2 清帝退位。推翻帝制、建立共和，<b>但未改变半殖民地半封建的社会性质，未完成反帝反封建的任务</b>。</span></li>
+          <li class="item"><input type="checkbox" data-k="b5c8"><span class="txt"><b>经济结构变动</b>　自然经济逐步解体（"纺"与"织"分离、"织"与"耕"分离）；外资、洋务、民族资本三种成分并存；民族资本主义产生（19 世纪六七十年代）、初步发展（甲午后，"实业救国"）、短暂春天（1914—1918，一战 + 民国 + 抵制日货）。</span></li>
+          <li class="item"><input type="checkbox" data-k="b5c9"><span class="txt"><b>思想与生活</b>　魏源"师夷长技以制夷"（《海国图志》）→ 中体西用 → 严复《天演论》→ 孙中山三民主义（1905 同盟会）→ 1915 新文化运动（民主与科学，后期传播马克思主义）；剪辫易服、废缠足、改称谓，《申报》、电影、铁路电报进入日常。</span></li>
+        </ul>
+      </div>
+      <div class="track wd">
+        <h3>世界 <span>帝国主义与一战</span></h3>
+        <ul class="items">
+          <li class="item"><input type="checkbox" data-k="b5w1"><span class="txt"><b>第二次工业革命</b>　1870s—20 世纪初：电力（爱迪生）、内燃机（汽车、飞机）、化学工业、钢铁；科学与技术紧密结合；垄断组织（托拉斯）形成，主要国家进入帝国主义阶段。</span></li>
+          <li class="item"><input type="checkbox" data-k="b5w2"><span class="txt"><b>瓜分世界</b>　柏林会议（1884—1885）瓜分非洲；资本输出与殖民体系，19 世纪末 20 世纪初世界被瓜分完毕；亚洲觉醒（印度国大党 1885、伊朗立宪 1905、中国辛亥 1911）。</span></li>
+          <li class="item"><input type="checkbox" data-k="b5w3"><span class="txt"><b>第一次世界大战</b>　1914 萨拉热窝事件；三国同盟 vs 三国协约；凡尔登"绞肉机"、索姆河；1917 美国参战、俄国退出；1918.11 停战；1919《凡尔赛条约》。帝国主义战争，削弱欧洲、催生民族解放。</span></li>
+          <li class="item"><input type="checkbox" data-k="b5w4"><span class="txt"><b>十月革命</b>　1917.3 二月革命推翻沙皇 →《四月提纲》"全部政权归苏维埃" → 1917.11.7 彼得格勒武装起义；《和平法令》《土地法令》。马克思主义从理论变为现实，人类历史的新纪元。</span></li>
+          <li class="item"><input type="checkbox" data-k="b5w5"><span class="txt"><b>亚非拉民族民主运动</b>　印度提拉克"自治"与 1905 年反英高潮；埃及 1919 华夫脱运动；墨西哥 1910 革命与 1917 年宪法；中国辛亥革命——同一波世界性浪潮。</span></li>
+          <li class="item"><input type="checkbox" data-k="b5w6"><span class="txt"><b>世界市场最终形成</b>　19 世纪末 20 世纪初，电报、铁路、轮船把世界压缩成一张网；"区域命运"从此与全球市场绑定——这正是 2026 年那道材料题的题眼。</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl">
+      <div class="tl-h"><b>时间轴速背</b><i>遮住右侧，只看年份复述事件</i></div>
+      <p class="tl-chain">「五次侵华：开始沦为 → 加深 → 大大加深 → 完全陷入 → 抗战转折｜思想：师夷长技 → 中体西用 → 维新 → 民主科学」</p>
+      <ol class="tl-list"><li><span class="t">1840</span><span class="ev">鸦片战争</span><span class="pt">开始沦为半殖民地半封建社会，旧民主主义革命开始</span></li><li><span class="t">1856</span><span class="ev">第二次鸦片战争</span><span class="pt">半殖民地半封建化程度加深</span></li><li><span class="t">1860</span><span class="ev">《北京条约》</span><span class="pt">割九龙司、增开天津等商埠，半殖民地化加深</span></li><li><span class="t">1861</span><span class="ev">洋务运动兴起</span><span class="pt">汉口开埠；“师夷长技以自强”</span></li><li><span class="t">1872</span><span class="ev">《申报》创刊、轮船招商局成立</span><span class="pt">信息与交通先近代化，洋务运动带动</span></li><li><span class="t">1894</span><span class="ev">甲午中日战争</span><span class="pt">半殖民地化程度大大加深；民族资本主义初步发展</span></li><li><span class="t">1900</span><span class="ev">八国联军侵华</span><span class="pt">中国完全陷入半殖民地半封建深渊</span></li><li><span class="t">1901</span><span class="ev">《辛丑条约》</span><span class="pt">清政府成为“洋人的朝廷”</span></li><li><span class="t">1905</span><span class="ev">《定军山》首映</span><span class="pt">中国电影诞生；同年废除科举</span></li><li><span class="t">1911</span><span class="ev">辛亥革命</span><span class="pt">1912 年清帝退位，君主专制政体结束</span></li><li><span class="t">1915</span><span class="ev">新文化运动</span><span class="pt">民主与科学，思想启蒙</span></li><li><span class="t">1825</span><span class="ev">空想社会主义出现</span><span class="pt">圣西门、傅立叶、欧文——马克思主义来源之一</span></li><li><span class="t">1831</span><span class="ev">欧洲三大工人运动</span><span class="pt">1831—1844 里昂起义、宪章运动、西里西亚起义——工人阶级登上政治舞台</span></li><li><span class="t">1848</span><span class="ev">《共产党宣言》发表</span><span class="pt">马克思主义诞生</span></li><li><span class="t">1870</span><span class="ev">第二次工业革命开始</span><span class="pt">电力广泛应用，垄断组织出现</span></li><li><span class="t">1871</span><span class="ev">巴黎公社</span><span class="pt">第一个无产阶级政权的伟大尝试</span></li><li><span class="t">1917</span><span class="ev">俄国十月革命</span><span class="pt">世界现代史开端，第一个社会主义国家建立</span></li></ol>
+    </div>
+        <div class="memo">
+      <span class="k">记法</span>
+      <p class="mn">「南京割港、马关割台、辛丑四亿五；器物—制度—文化。」</p>
+      <ul class="cf">
+        <li><b>易混</b>商品输出（甲午前，开商埠、控关税）≠ 资本输出（甲午后，设厂、修路、开矿）。</li>
+        <li><b>易混</b>自然经济解体 ≠ 破产：纺织分离、织耕分离，但在农村仍占主导。</li>
+        <li><b>补充</b>辛亥革命推翻帝制、建立共和，但未改变半殖民地半封建社会性质。</li>
+      </ul>
+    </div>
+    <p class="anchor"><b>真题锚点</b>　2026 年材料题【全球市场与区域命运】取材于此；<i>题号未核对，不标序号。</i></p>
+  </div>
+</section>
+
+<!-- ================= ⑥ ================= -->
+<section class="block" id="b6" data-title="1919-1949 五四 中共成立 国民革命 井冈山 长征 抗战 解放战争 凡华体系 苏联 大危机 罗斯福新政 二战">
+  <div class="bhead" role="button" tabindex="0">
+    <span class="bno">⑥</span>
+    <h2 class="btitle">1919—1949<em>｜</em>两战与凡华体系</h2>
+    <span class="bera">1919 — 1949</span>
+    <span class="caret">▾</span>
+  </div>
+  <div class="body">
+    <p class="feat"><b>时代特征</b>：世界在两次大战之间剧烈震荡，中国在救亡中完成政治力量的重新选择。<b>本块考"因果链"最多</b>：为什么是中国共产党、为什么抗战是转折点、为什么国民党失去民心——都要能用史实串起来。</p>
+    <div class="tracks">
+      <div class="track cn">
+        <h3>中国 <span>新民主主义革命</span></h3>
+        <ul class="items">
+          <li class="item"><input type="checkbox" data-k="b6c1"><span class="txt"><b>五四运动</b>　1919 巴黎和会外交失败引发；"外争主权、内除国贼"；彻底反帝反封建，工人阶级登上政治舞台，马克思主义广泛传播——<b>新民主主义革命的开端</b>。</span></li>
+          <li class="item"><input type="checkbox" data-k="b6c2"><span class="txt"><b>中共成立与国民革命</b>　1921 一大（推翻资产阶级、建立无产阶级专政）；1922 二大提出最低纲领（打倒军阀、推翻国际帝国主义、统一中国为真正民主共和国）；1923 三大决定国共合作；1924 国民党一大（新三民主义）、黄埔军校；1926 北伐；1927 四一二、七一五政变而失败。</span></li>
+          <li class="item"><input type="checkbox" data-k="b6c3"><span class="txt"><b>十年对峙</b>　1927.8.1 南昌起义、八七会议（土地革命、武装反抗）；秋收起义 → 井冈山；"工农武装割据"、农村包围城市；1931 中华苏维埃共和国（瑞金）；1934—1936 长征，1935 遵义会议开始确立以毛泽东为主要代表的马克思主义正确路线在党中央的领导地位——生死攸关的转折点。</span></li>
+          <li class="item"><input type="checkbox" data-k="b6c4"><span class="txt"><b>局部抗战</b>　1931 九一八（不抵抗，东北沦陷）；1935 华北事变、一二·九运动；1936 西安事变和平解决——抗日民族统一战线初步形成。</span></li>
+          <li class="item"><input type="checkbox" data-k="b6c5"><span class="txt"><b>全面抗战</b>　1937 七七事变、淞沪会战、南京大屠杀；正面战场（台儿庄、武汉会战、长沙会战）与敌后战场（平型关、百团大战）相互配合；1938《论持久战》；1945.8.15 日本宣布投降、9.2 签字。14 年抗战、第一次取得完全胜利、世界反法西斯战争的东方主战场、国际地位提高。</span></li>
+          <li class="item"><input type="checkbox" data-k="b6c6"><span class="txt"><b>战时经济与后方</b>　沿海工业内迁（武汉、宜昌大撤退），保存了工业血脉；官僚资本膨胀、通货膨胀；根据地减租减息与大生产运动——两种经济治理的对照。</span></li>
+          <li class="item"><input type="checkbox" data-k="b6c7"><span class="txt"><b>解放战争</b>　1945 重庆谈判与《双十协定》；1946 全面内战；1947 刘邓大军挺进大别山（战略反攻）；辽沈、淮海、平津三大战役；1949.4 渡江战役、南京解放；1949.3 七届二中全会，工作重心由乡村转向城市。</span></li>
+          <li class="item"><input type="checkbox" data-k="b6c8"><span class="txt"><b>思想与文艺</b>　马克思主义传播与新社会科学运动；毛泽东《星星之火，可以燎原》《论持久战》《新民主主义论》——毛泽东思想形成；左翼文化与电影《风云儿女》。</span></li>
+        </ul>
+      </div>
+      <div class="track wd">
+        <h3>世界 <span>两战之间</span></h3>
+        <ul class="items">
+          <li class="item"><input type="checkbox" data-k="b6w1"><span class="txt"><b>凡尔赛—华盛顿体系</b>　1919 巴黎和会（对德《凡尔赛条约》、山东问题）＋ 1921—1922 华盛顿会议（《九国公约》"门户开放"）；国际联盟成立而美国未加入。战胜国的分赃安排，埋下二战的祸根。</span></li>
+          <li class="item"><input type="checkbox" data-k="b6w2"><span class="txt"><b>苏联的探索</b>　战时共产主义（余粮收集制）→ 1921 新经济政策（粮食税、允许私营、租让制，利用市场与商品货币关系）→ 1922 苏联成立 → 斯大林模式（优先重工业、农业集体化、五年计划、高度集中、个人崇拜）。短期实现工业化，长期积弊深重。</span></li>
+          <li class="item"><input type="checkbox" data-k="b6w3"><span class="txt"><b>大危机与罗斯福新政</b>　1929—1933 世界经济危机（股市崩溃、生产过剩）；1933 新政：整顿金融、复兴工业（《全国工业复兴法》）、调整农业、以工代赈、社会保障——国家干预经济的新模式；凯恩斯主义兴起。</span></li>
+          <li class="item"><input type="checkbox" data-k="b6w4"><span class="txt"><b>法西斯与绥靖</b>　1922 墨索里尼上台、1933 希特勒执政（欧洲战争策源地）、1936 日本军部法西斯（亚洲战争策源地）；1938 慕尼黑阴谋，牺牲捷克斯洛伐克。</span></li>
+          <li class="item"><input type="checkbox" data-k="b6w5"><span class="txt"><b>第二次世界大战</b>　1939.9.1 德国突袭波兰；1941 苏德战争、太平洋战争；1942.1《联合国家宣言》反法西斯同盟形成；斯大林格勒战役（1942—1943）为转折；1944 诺曼底登陆；1945.5.8 德国投降、8 月广岛长崎、9.2 日本投降。</span></li>
+          <li class="item"><input type="checkbox" data-k="b6w6"><span class="txt"><b>战后安排</b>　雅尔塔体系（美苏主导）；联合国（1945，安理会五大常任理事国）；布雷顿森林体系（1944，美元与黄金挂钩、国际货币基金组织、世界银行）与关贸总协定（1947）；审判战犯、非殖民化开端。</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl">
+      <div class="tl-h"><b>时间轴速背</b><i>遮住右侧，只看年份复述事件</i></div>
+      <p class="tl-chain">「五四（开端）→ 合（1924）→ 分（1927）→ 合（1937）→ 分（1945）：每次转向都由主要矛盾决定」</p>
+      <ol class="tl-list"><li><span class="t">1919</span><span class="ev">五四运动</span><span class="pt">新民主主义革命开端</span></li><li><span class="t">1921</span><span class="ev">中国共产党成立</span><span class="pt">中国革命面貌焕然一新</span></li><li><span class="t">1924</span><span class="ev">国共第一次合作</span><span class="pt">共同反对北洋军阀的统治</span></li><li><span class="t">1927</span><span class="ev">合作破裂</span><span class="pt">国民党叛变革命；南京国民政府成立</span></li><li><span class="t">1931</span><span class="ev">九一八事变</span><span class="pt">日本侵占东北，局部抗战开始</span></li><li><span class="t">1935</span><span class="ev">华北事变</span><span class="pt">中日民族矛盾上升为主要矛盾</span></li><li><span class="t">1937</span><span class="ev">全面抗战爆发</span><span class="pt">1937—1945 全民族抗战，民族由衰败走向振兴的转折点</span></li><li><span class="t">1945</span><span class="ev">抗战胜利</span><span class="pt">国共由合转分，阶级矛盾上升为主要矛盾</span></li><li><span class="t">1919</span><span class="ev">巴黎和会与《凡尔赛条约》</span><span class="pt">凡尔赛体系形成；1921—1922 华盛顿会议补齐</span></li><li><span class="t">1929</span><span class="ev">资本主义世界经济危机</span><span class="pt">1929—1933，空前严重</span></li><li><span class="t">1933</span><span class="ev">罗斯福新政</span><span class="pt">国家干预经济</span></li><li><span class="t">1939</span><span class="ev">第二次世界大战全面爆发</span><span class="pt">1945 年结束</span></li></ol>
+    </div>
+        <div class="memo">
+      <span class="k">记法</span>
+      <p class="mn">「一大立党、二大纲领、三大合作、八七武装、遵义转折。」</p>
+      <ul class="cf">
+        <li><b>易混</b>旧民主主义 ≠ 新民主主义：领导阶级（资产阶级 / 无产阶级）与前途不同。</li>
+        <li><b>补充</b>正面战场（阵地战）与敌后战场（游击战）共同构成全民族抗战，不可只写一边。</li>
+        <li><b>答题</b>1945 关键词题：选能串起三个时期的宏观词——民族解放、多极化、全球化。</li>
+      </ul>
+    </div>
+    <p class="anchor"><b>真题锚点</b>　2026·第 19 题要求"为 1945 年这一节点选取一个关键词，并论述世界此后的变化"——答题套路见文末附录 C；2026 年另有材料题【革命的时空】，以 1920—1940 年革命队伍的规模数据设问。</p>
+  </div>
+</section>
+
+<!-- ================= ⑦ ================= -->
+<section class="block" id="b7" data-title="1949至今 土地改革 一五计划 三大改造 大跃进 改革开放 冷战 苏联解体 全球化 多极化">
+  <div class="bhead" role="button" tabindex="0">
+    <span class="bno">⑦</span>
+    <h2 class="btitle">1949—今<em>｜</em>冷战与全球化</h2>
+    <span class="bera">1949 — 至今</span>
+    <span class="caret">▾</span>
+  </div>
+  <div class="body">
+    <p class="feat"><b>时代特征</b>：世界在核阴影下冷战四十年，又在 1991 年后走向多极化与全球化；中国从"站起来"到"富起来"再到"强起来"。<b>本块最爱考"制度选择与道路比较"</b>——计划与市场、封闭与开放、苏联模式与中国道路。</p>
+    <div class="tracks">
+      <div class="track cn">
+        <h3>中国 <span>中华人民共和国</span></h3>
+        <ul class="items">
+          <li class="item"><input type="checkbox" data-k="b7c1"><span class="txt"><b>建国与巩固</b>　1949.10.1 开国；《共同纲领》起临时宪法作用；土地改革（1950—1952，废除封建土地所有制）；抗美援朝（1950—1953）；"银元之战""米棉之战"稳定物价。</span></li>
+          <li class="item"><input type="checkbox" data-k="b7c2"><span class="txt"><b>一五计划与三大改造</b>　1953—1957 优先发展重工业（鞍钢、长春一汽、1957 武汉长江大桥、青藏公路）；1953—1956 三大改造（农业手工业合作社、资本主义工商业公私合营"赎买"）→ 社会主义制度基本确立；1954 年一届人大与《宪法》，确立人民代表大会制度、中共领导的多党合作和政治协商制度、民族区域自治制度。<span class="tag">选必1</span></span></li>
+          <li class="item"><input type="checkbox" data-k="b7c3"><span class="txt"><b>探索与曲折</b>　1956《论十大关系》、中共八大（主要矛盾已是人民对于建立先进的工业国的要求同落后的农业国的现实之间的矛盾）；1958 大跃进与人民公社化（"一大二公"、高指标、瞎指挥）；1959—1961 严重困难；1966—1976"文化大革命"。</span></li>
+          <li class="item"><input type="checkbox" data-k="b7c4"><span class="txt"><b>外交突破</b>　1949"一边倒"；1953/1954 和平共处五项原则；1954 日内瓦会议；1955 万隆会议"求同存异"；1971 恢复联合国合法席位；1972 尼克松访华与中日邦交正常化；1979 中美建交。</span></li>
+          <li class="item"><input type="checkbox" data-k="b7c5"><span class="txt"><b>科技国防</b>　1964 第一颗原子弹、1967 氢弹、1970"东方红一号"、1973 籼型杂交水稻、人工合成结晶牛胰岛素；三线建设改变工业布局。</span></li>
+          <li class="item"><input type="checkbox" data-k="b7c6"><span class="txt"><b>改革开放</b>　1978.12 十一届三中全会（思想、政治、组织路线全面拨乱反正，工作重心转向经济建设）；1978 小岗村包干到户 → 家庭联产承包责任制；1980 深圳等经济特区；1984 城市经济体制改革（扩大企业自主权）、开放 14 个沿海城市；1992 南方谈话与十四大确立社会主义市场经济体制目标；1997 十五大确立邓小平理论；2001 加入世界贸易组织。</span></li>
+          <li class="item"><input type="checkbox" data-k="b7c7"><span class="txt"><b>新时代</b>　2012 年后全面深化改革；"一带一路"（2013）、人类命运共同体、亚投行；2020 年脱贫攻坚取得全面胜利；生态文明建设、载人航天、北斗、高铁。</span></li>
+          <li class="item"><input type="checkbox" data-k="b7c8"><span class="txt"><b>制度与社会生活</b>　1982 宪法；"一国两制"，1997 香港、1999 澳门回归；基层群众自治制度；社会保障与医保体系、九年义务教育；1993 取消粮票，互联网与移动支付重塑日常。</span></li>
+          <li class="item"><input type="checkbox" data-k="b7c9"><span class="txt"><b>湖北在新中国</b>　武钢与武汉长江大桥（一五重点）、二汽（十堰）、葛洲坝、三峡工程（宜昌，1994 开工、2009 全部建成）、武汉光谷；1998 抗洪——"工程—国家能力"的现当代版本。</span></li>
+        </ul>
+      </div>
+      <div class="track wd">
+        <h3>世界 <span>冷战与全球化</span></h3>
+        <ul class="items">
+          <li class="item"><input type="checkbox" data-k="b7w1"><span class="txt"><b>冷战的形成</b>　1947 杜鲁门主义（开始的标志）、1948 马歇尔计划；1949 北约与经互会；1955 华约 —— 两极格局形成；柏林墙（1961）、古巴导弹危机（1962）、越南战争。</span></li>
+          <li class="item"><input type="checkbox" data-k="b7w2"><span class="txt"><b>冷战中的第三世界与盟友</b>　1955 万隆会议（和平共处十项原则）、1961 不结盟运动（南斯拉夫、印度、埃及发起）；欧共体（1967）、日本崛起；1970 年代出现缓和。</span></li>
+          <li class="item"><input type="checkbox" data-k="b7w3"><span class="txt"><b>资本主义的调整</b>　国家垄断资本主义、福利国家（1948 英国"从摇篮到坟墓"）、第三次科技革命（原子能、计算机、互联网）；1970 年代"滞胀" → 新自由主义（里根、撒切尔）。</span></li>
+          <li class="item"><input type="checkbox" data-k="b7w4"><span class="txt"><b>社会主义的曲折</b>　赫鲁晓夫改革（1956 苏共二十大）、勃列日涅夫（军备竞赛）、戈尔巴乔夫（1985 年后背离社会主义方向）；东欧剧变（1989—1991）、1991.12 苏联解体——两极格局终结。</span></li>
+          <li class="item"><input type="checkbox" data-k="b7w5"><span class="txt"><b>多极化与全球化</b>　一超多强；欧盟（1993）、北美自由贸易区（1994）、亚太经合组织（1989）；世贸组织（1995）；经济全球化由跨国公司与信息技术推动，区域集团化并行，逆全球化思潮抬头。</span></li>
+          <li class="item"><input type="checkbox" data-k="b7w6"><span class="txt"><b>殖民体系的瓦解</b>　印巴分治（1947）；埃及 1956 收回苏伊士运河；阿尔及利亚 1962 独立；1960"非洲年"17 国独立；古巴 1959 革命；纳米比亚 1990 独立——世界殖民体系最终崩溃。</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl">
+      <div class="tl-h"><b>时间轴速背</b><i>遮住右侧，只看年份复述事件</i></div>
+      <p class="tl-chain">「建国 → 过渡（一五＋三大改造）→ 探索与曲折 → 改革开放 → 融入全球化｜世界：两极 → 多极」</p>
+      <ol class="tl-list"><li><span class="t">1949</span><span class="ev">中华人民共和国成立</span><span class="pt">新民主主义革命基本胜利，进入过渡时期</span></li><li><span class="t">1950</span><span class="ev">土地改革</span><span class="pt">废除封建土地所有制</span></li><li><span class="t">1953</span><span class="ev">一五计划、三大改造开始</span><span class="pt">优先发展重工业；社会主义改造起步</span></li><li><span class="t">1954</span><span class="ev">第一部社会主义宪法</span><span class="pt">人民代表大会制度确立</span></li><li><span class="t">1956</span><span class="ev">三大改造完成</span><span class="pt">社会主义制度确立</span></li><li><span class="t">1958</span><span class="ev">“大跃进”、人民公社化／北京电视台开播</span><span class="pt">探索中的严重失误；中国电视业诞生</span></li><li><span class="t">1971</span><span class="ev">恢复联合国合法席位</span><span class="pt">外交重大突破</span></li><li><span class="t">1978</span><span class="ev">十一届三中全会</span><span class="pt">改革开放，伟大历史转折</span></li><li><span class="t">1992</span><span class="ev">南方谈话、中共十四大</span><span class="pt">社会主义市场经济体制目标确立</span></li><li><span class="t">1994</span><span class="ev">中国接入互联网</span><span class="pt">信息时代到来</span></li><li><span class="t">2001</span><span class="ev">加入世界贸易组织</span><span class="pt">融入经济全球化</span></li><li><span class="t">1945</span><span class="ev">雅尔塔体制确立</span><span class="pt">二战后国际格局的基础</span></li><li><span class="t">1947</span><span class="ev">杜鲁门主义、关贸总协定</span><span class="pt">冷战开始；以美国为中心的贸易体系</span></li><li><span class="t">1949</span><span class="ev">北约成立</span><span class="pt">1955 年华约成立，两极格局形成</span></li><li><span class="t">1961</span><span class="ev">不结盟运动兴起</span><span class="pt">第三世界崛起</span></li><li><span class="t">1967</span><span class="ev">欧洲共同体成立</span><span class="pt">欧洲一体化推进</span></li><li><span class="t">1989</span><span class="ev">东欧剧变</span><span class="pt">社会主义阵营瓦解</span></li><li><span class="t">1991</span><span class="ev">苏联解体</span><span class="pt">两极格局瓦解，多极化趋势加强</span></li><li><span class="t">1993</span><span class="ev">欧洲联盟成立</span><span class="pt">1994 年北美自由贸易区建立</span></li><li><span class="t">2010</span><span class="ev">中国成为世界第二大经济体</span><span class="pt">“一超多强”格局延续，多极化加强</span></li></ol>
+    </div>
+        <div class="memo">
+      <span class="k">记法</span>
+      <p class="mn">「一化三改、八大矛盾、三中全会、九二市场、零一入世。」</p>
+      <ul class="cf">
+        <li><b>辨析</b>计划与市场都是手段，不决定社会性质——这是 1992 年最关键的一句话。</li>
+        <li><b>对比</b>苏联模式（重工业优先＋集体化＋高度集中）≠ 中国道路（渐进改革＋对外开放）。</li>
+        <li><b>对比</b>"一带一路"（共商共建共享）≠ 马歇尔计划（冷战援助工具）。</li>
+      </ul>
+    </div>
+    <p class="anchor"><b>真题锚点</b>　本块为选择题 1—15 的稳定取材区（中国现代史 + 冷战史各占其一）；<i>具体年份未核对，不标。</i></p>
+  </div>
+</section>
+
+<!-- ================= 湖北地方史 ================= -->
+<section class="special" id="hb" data-title="湖北地方史 曾侯乙 云梦秦简 张之洞 汉阳铁厂 武昌起义 八七会议 大别山 武汉会战 三峡">
+  <div class="shead">
+    <h2>湖北地方史<em>白送的 3 分</em></h2>
+    <p>湖北卷选择题固定有 1 道地方史，位置不固定，材料多为考古实物或地方文献。<b>记法：文物或遗址 + 地域 + 一句结论</b>，不要背细节。</p>
+  </div>
+  <div class="sbody">
+    <ul class="items">
+      <li class="item"><span class="num">01</span><input type="checkbox" data-k="hb1"><span class="txt"><b>屈家岭与石家河</b>　新石器时代江汉平原的稻作农耕文化（京山屈家岭、天门石家河），证明长江中游是稻作农业起源地之一。</span></li>
+      <li class="item"><span class="num">02</span><input type="checkbox" data-k="hb2"><span class="txt"><b>曾侯乙墓</b>　1978 年随州出土，战国早期曾国；编钟、漆箱上的二十八星宿图——<b>实物与文献互证</b>的经典案例。<span class="yr">2022·第1题</span></span></li>
+      <li class="item"><span class="num">03</span><input type="checkbox" data-k="hb3"><span class="txt"><b>云梦睡虎地秦简</b>　1975 年出土，秦律、《语书》、官吏考核与法律问答——研究秦制最直接的一手材料。</span></li>
+      <li class="item"><span class="num">04</span><input type="checkbox" data-k="hb4"><span class="txt"><b>铜绿山古铜矿</b>　大冶，商周至汉代的采铜冶铜遗址，说明楚国青铜文明的资源基础。</span></li>
+      <li class="item"><span class="num">05</span><input type="checkbox" data-k="hb5"><span class="txt"><b>楚文化与屈原</b>　楚辞、《离骚》；江陵楚墓帛画与丝织品——南方文化的浪漫特质。</span></li>
+      <li class="item"><span class="num">06</span><input type="checkbox" data-k="hb6"><span class="txt"><b>赤壁之战</b>　208 年，今赤壁市；孙刘联军以火攻破曹，奠定三国鼎立。</span></li>
+      <li class="item"><span class="num">07</span><input type="checkbox" data-k="hb7"><span class="txt"><b>张之洞督鄂</b>（1889—1907）　汉阳铁厂（1890）、湖北织布局、汉阳兵工厂（"汉阳造"）、自强学堂（武汉大学前身）、京汉铁路（1906）——<b>洋务运动"求富"阶段的重心之一</b>。</span></li>
+      <li class="item"><span class="num">08</span><input type="checkbox" data-k="hb8"><span class="txt"><b>汉口开埠与江汉关</b>　1861 年据《天津条约》开埠，江汉关设立；茶叶贸易与近代市政，半殖民地化的地方样本。</span></li>
+      <li class="item"><span class="num">09</span><input type="checkbox" data-k="hb9"><span class="txt"><b>武昌起义</b>　1911.10.10，新军工程第八营发难，湖北军政府成立——辛亥革命的首义之地。</span></li>
+      <li class="item"><span class="num">10</span><input type="checkbox" data-k="hb10"><span class="txt"><b>中共五大与八七会议</b>　1927 年先后在武汉召开（五大在武昌、八七会议在汉口）；八七会议确定土地革命与武装反抗国民党反动派的方针。</span></li>
+      <li class="item"><span class="num">11</span><input type="checkbox" data-k="hb11"><span class="txt"><b>武汉会战</b>　1938 年，抗战规模最大的一次战役，万家岭大捷；此后抗战进入战略相持阶段。1947 年刘邓大军挺进大别山，揭开战略反攻序幕。</span></li>
+      <li class="item"><span class="num">12</span><input type="checkbox" data-k="hb12"><span class="txt"><b>新中国的大工程</b>　武汉长江大桥（1957）、武钢、二汽（十堰）、葛洲坝、三峡工程（宜昌，1994 开工、2009 全部建成）。</span></li>
+    </ul>
+    <div class="memo">
+      <span class="k">记法</span>
+      <p class="mn">「随州编钟、云梦秦简、大冶铜矿；武昌首义、汉口八七、大别山反攻、宜昌三峡。」</p>
+      <ul class="cf">
+        <li><b>易混</b>曾侯乙墓是战国姬姓曾国，不是楚墓；铜绿山在黄石大冶，属采矿冶铜遗址。</li>
+        <li><b>易混</b>汉阳铁厂（洋务民用、张之洞）≠ 汉阳兵工厂（军事）；自强学堂是武汉大学前身。</li>
+        <li><b>易混</b>八七会议（1927.8，汉口，定武装反抗与土地革命）≠ 中共五大（1927.4—5，武汉）。</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= 附录 ================= -->
+<section class="special" id="app" data-title="答题模板 选择题 材料题 论述题 小论文 结论句">
+  <div class="shead">
+    <h2>附录 · 答题模板<em>55 分怎么拿</em></h2>
+    <p>湖北卷主观题 55 分，题号固定：16、17、18 材料分析，19 开放论述。<b>模板不是套话，是把"读材料—扣设问—写术语"拆成可执行的动作。</b></p>
+  </div>
+  <div class="tmpl">
+    <h3>湖北卷的六个习惯<em>先知道怎么考，再决定背什么</em></h3>
+    <ol>
+      <li><b>无情境不成题</b>：一段史料、一张图、一组数据先摆出来，答案要从材料里长出来，单靠背结论拿不到分。</li>
+      <li><b>小切口、大历史</b>：一道题只给一个切口（水利治理、农书、革命队伍规模），要求你把它接到制度、财政、国家能力上。</li>
+      <li><b>长时段、中外关联</b>：古今贯通、同一时期中外对照，2026 年 19 题直接要求"为 1945 选关键词，论述此后世界的变化"。</li>
+      <li><b>两处固定</b>：选择题里必有 1 道不定项（四选二）、1 道湖北地方史；前者两个选项都要能被材料支撑才算对。</li>
+      <li><b>分值分布</b>：中国史 65%–70%、世界史 30%–35%，古代史约 28–30 分；基础题约 35%、中档 45%、拔高 20%。</li>
+      <li><b>素养立意</b>：唯物史观、时空观念、史料实证、历史解释、家国情怀，落到卷面就是"有没有时空定位、有没有史料依据"。</li>
+    </ol>
+
+    <h3>A｜选择题<em>45 分，错因比知识点更值钱</em></h3>
+    <p><b>四类高频错因</b>：①时空错位（把"明清"的选项套到"宋"）；②概念混淆（君主专制 ≠ 中央集权；自然经济解体 ≠ 破产；商品输出 ≠ 资本输出）；③材料没读完就下判断（转折词"但""然而"之后才是重点）；④选项本身正确但不合题意。</p>
+    <p><b>固定动作</b>：先圈题干时间与地点 → 找材料主语与转折词 → 排除绝对化（"彻底""完全""唯一"）、主体不符、与材料无关的三类 → 剩下两个用"材料里有没有这句话作依据"裁决，而不是用"哪个更对"裁决。</p>
+    <p><b>湖北卷两个特例</b>：其一，1 道<b>不定项（四选二）</b>——两个选项必须都能被材料支撑，只对一半也算错；其二，1 道<b>地方史</b>——题干出现湖北地名或出土文物时，答案往往落在"实物史料的价值"或"国家治理"上。</p>
+
+    <h3>B｜材料分析题<em>16—18 题，14—16 分</em></h3>
+    <ol>
+      <li><b>定时空</b>：把题干年份换算成"阶段"。例：1895 → 甲午战后、资本输出、民族危机加深。这一步决定你用哪套术语。</li>
+      <li><b>分层读</b>：按句号、分号、转折词切层，一层写一句概括，<b>不抄原文、不用形容词</b>。</li>
+      <li><b>扣设问</b>：看清"根据材料"还是"结合所学"；分值决定点数（14 分通常 4—5 点，15—16 分通常 5—6 点），宁可多写一点。</li>
+      <li><b>术语收束</b>：每点以学科术语开头（政治 / 经济 / 思想 / 社会 / 对外），最后一句落到"影响或规律"，不要停在现象。</li>
+    </ol>
+    <div class="verbs">
+      <span><b>概括</b>由具体到抽象，压缩成一句话</span>
+      <span><b>分析</b>原因 + 影响，两头都要写</span>
+      <span><b>说明</b>结论 + 依据，先亮结论</span>
+      <span><b>比较</b>相同点 + 不同点，逐项对应</span>
+      <span><b>评价</b>积极 + 局限 + 时代条件</span>
+      <span><b>简析</b>背景 + 内容 + 作用，三段式</span>
+    </div>
+
+    <h3>C｜开放性论述题<em>19 题，12 分</em></h3>
+    <p><b>2026 年的考法要记住</b>：给一个时间节点（1945），自选关键词，论述世界此后的变化。这类题的关键不在文采，在<b>选词</b>——要选一个能覆盖三个以上重大事件的宏观概念。</p>
+    <ol>
+      <li><b>选词</b>：多极化、全球化、现代化、民族解放、制度创新、科技革命。判据是"能不能用它串起三个不同时期的事件"。</li>
+      <li><b>亮观点</b>：一句话，含时间 + 方向。例："1945 年后，世界在民族解放与力量重组中走向多极化。"</li>
+      <li><b>分层论证</b>：3 个层次，每层"史实 + 变化 + 影响"，且时间递进（1945—1960s—1990s）。</li>
+      <li><b>收束</b>：回扣关键词，上升到规律，<b>不引入新史实、不重复开头</b>。</li>
+    </ol>
+    <p><b>三个失分点</b>：只有史实罗列、没有"变化"；只写一个国家或一个领域；结论与观点同义反复。</p>
+
+    <h3>D｜二十句可复用结论<em>背下来，考场直接收尾</em></h3>
+    <ul class="items">
+      <li class="item"><input type="checkbox" data-k="ap1"><span class="txt">制度的调整始终服务于现实治理需求，而非单纯的理想设计。</span></li>
+      <li class="item"><input type="checkbox" data-k="ap2"><span class="txt">任何改革能否成功，取决于是否触动既得利益，以及是否具备执行能力。</span></li>
+      <li class="item"><input type="checkbox" data-k="ap3"><span class="txt">经济发展是制度变革的深层动力，而制度变革往往滞后于经济变化。</span></li>
+      <li class="item"><input type="checkbox" data-k="ap4"><span class="txt">技术突破改变人与自然、人与人的关系，也重塑国家间的力量对比。</span></li>
+      <li class="item"><input type="checkbox" data-k="ap5"><span class="txt">思想解放常是政治变革的先导，但思想本身不能代替社会条件。</span></li>
+      <li class="item"><input type="checkbox" data-k="ap6"><span class="txt">外来冲击加速暴露内部矛盾，而变革的方向由内部条件决定。</span></li>
+      <li class="item"><input type="checkbox" data-k="ap7"><span class="txt">民族危机越深，社会动员越广，变革的层次也越深（器物 → 制度 → 文化）。</span></li>
+      <li class="item"><input type="checkbox" data-k="ap8"><span class="txt">世界市场把各国命运绑在一起，被动卷入者也由此获得新的可能。</span></li>
+      <li class="item"><input type="checkbox" data-k="ap9"><span class="txt">一个国家的现代化道路，取决于其历史传统、外部环境与内部力量对比。</span></li>
+      <li class="item"><input type="checkbox" data-k="ap10"><span class="txt">中央与地方的关系，始终是中国古代治理的核心张力。</span></li>
+      <li class="item"><input type="checkbox" data-k="ap11"><span class="txt">选官制度的每次调整，都是对"谁来治理"这一问题的重新回答。</span></li>
+      <li class="item"><input type="checkbox" data-k="ap12"><span class="txt">赋税制度的变化，反映国家能力与人身依附关系的同步变动。</span></li>
+      <li class="item"><input type="checkbox" data-k="ap13"><span class="txt">交流互鉴是文明发展的常态，封闭只能延缓而不能阻止变化。</span></li>
+      <li class="item"><input type="checkbox" data-k="ap14"><span class="txt">民众的日常生活，是宏大制度变迁最真实的落点。</span></li>
+      <li class="item"><input type="checkbox" data-k="ap15"><span class="txt">战争的胜负不仅取决于军力，更取决于组织能力、动员能力与合法性。</span></li>
+      <li class="item"><input type="checkbox" data-k="ap16"><span class="txt">国际格局的每次重组，都是实力对比变化的结果，而非条约的产物。</span></li>
+      <li class="item"><input type="checkbox" data-k="ap17"><span class="txt">历史转折常发生在"长期积累"与"突发事件"的交汇处。</span></li>
+      <li class="item"><input type="checkbox" data-k="ap18"><span class="txt">评价历史事件须放回其时代条件，用"是否推动社会进步"而非"是否符合今天"作标准。</span></li>
+      <li class="item"><input type="checkbox" data-k="ap19"><span class="txt">同一史实从不同立场会得出不同结论，史料实证要求区分"事实"与"解释"。</span></li>
+      <li class="item"><input type="checkbox" data-k="ap20"><span class="txt">变革的代价往往由底层承担，这决定了变革能否持续。</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="end">
+  <p><b>教材口径</b>：统编版《中外历史纲要》上、下为主干，《国家制度与社会治理》《经济与社会生活》《文化交流与传播》以"选必"标签嵌在各时段，未单列课次索引。</p>
+  <p><b>真题锚点</b>：只标注已核对的条目（2022 年第 1、17 题；2026 年第 16、19 题及两道材料题），其余留白，宁可空着也不编年份。</p>
+  <p><b>用法</b>：打勾表示"已掌握"，进度存在本机浏览器里；全部收起后可当目录用；打印会自动展开并排成 A4 双栏。</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY = "hbls-map-2027";
+  var boxes = [].slice.call(document.querySelectorAll('li.item input[type=checkbox]'));
+  var secs  = [].slice.call(document.querySelectorAll('section.block, section.special'));
+  var hint  = document.getElementById('hint');
+  var bar   = document.getElementById('bar');
+  var q     = document.getElementById('q');
+  var total = boxes.length;
+  var hits  = 0;
+
+  function load(){
+    var saved = [];
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch(e){ saved = []; }
+    if (!Array.isArray(saved)) saved = [];
+    boxes.forEach(function(b){ b.checked = saved.indexOf(b.dataset.k) > -1; });
+  }
+  function save(){
+    var on = boxes.filter(function(b){ return b.checked; }).map(function(b){ return b.dataset.k; });
+    try { localStorage.setItem(KEY, JSON.stringify(on)); } catch(e){}
+  }
+  function render(){
+    var n = boxes.filter(function(b){ return b.checked; }).length;
+    hint.innerHTML = "已掌握 <b>" + n + "</b> / " + total + (hits ? " · 命中 " + hits + " 条" : "");
+    bar.style.width = (total ? (n / total * 100) : 0) + "%";
+  }
+
+  boxes.forEach(function(b){
+    b.addEventListener('change', function(){ render(); save(); });
+  });
+
+  document.getElementById('expand').addEventListener('click', function(){
+    document.querySelectorAll('.block').forEach(function(s){ s.classList.remove('closed'); });
+    document.querySelectorAll('.bhead').forEach(function(h){ h.setAttribute('aria-expanded','true'); });
+  });
+  document.getElementById('collapse').addEventListener('click', function(){
+    document.querySelectorAll('.block').forEach(function(s){ s.classList.add('closed'); });
+    document.querySelectorAll('.bhead').forEach(function(h){ h.setAttribute('aria-expanded','false'); });
+  });
+  document.getElementById('print').addEventListener('click', function(){
+    document.querySelectorAll('.block').forEach(function(s){ s.classList.remove('closed'); });
+    window.print();
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    try { localStorage.removeItem(KEY); } catch(e){}
+    render();
+  });
+
+  document.querySelectorAll('.bhead').forEach(function(h){
+    h.setAttribute('aria-expanded','true');
+    function toggle(){
+      var s = h.parentNode;
+      s.classList.toggle('closed');
+      h.setAttribute('aria-expanded', s.classList.contains('closed') ? 'false' : 'true');
+    }
+    h.addEventListener('click', toggle);
+    h.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+    });
+  });
+
+  /* 默认全部收起：打开页面先当目录用，点哪块展开哪块 */
+  document.querySelectorAll('section.block').forEach(function(s){ s.classList.add('closed'); });
+  document.querySelectorAll('.bhead').forEach(function(h){ h.setAttribute('aria-expanded','false'); });
+
+  /* 搜索：条目命中优先；整块无条目命中时，才按块的别名整块展示 */
+  var timer = null;
+  function runSearch(){
+    var kw = (q.value || "").trim().toLowerCase();
+    if (!kw){
+      boxes.forEach(function(b){ b.parentNode.classList.remove('hide'); });
+      secs.forEach(function(s){ s.style.display = ""; });
+      hits = 0; render(); return;
+    }
+    var count = 0;
+    secs.forEach(function(sec){
+      var lis = [].slice.call(sec.querySelectorAll('li.item'));
+      var mark = lis.map(function(li){ return li.textContent.toLowerCase().indexOf(kw) > -1; });
+      var any = mark.indexOf(true) > -1;
+      var titleHit = (sec.dataset.title || "").toLowerCase().indexOf(kw) > -1;
+      lis.forEach(function(li, i){
+        li.classList.toggle('hide', any ? !mark[i] : !titleHit);
+      });
+      var vis = any ? mark.filter(Boolean).length : (titleHit ? lis.length : 0);
+      count += vis;
+      sec.style.display = vis ? "" : "none";
+      if (vis) sec.classList.remove('closed');
+    });
+    hits = count; render();
+  }
+  q.addEventListener('input', function(){
+    clearTimeout(timer);
+    timer = setTimeout(runSearch, 120);
+  });
+  q.addEventListener('keydown', function(e){
+    if (e.key === "Escape"){ q.value = ""; runSearch(); }
+  });
+
+  /* 目录 / 年代尺跳转：先清掉搜索过滤，再展开并定位（否则目标块被 display:none 挡住） */
+  function jumpTo(id){
+    var t = document.getElementById(id);
+    if (!t) return;
+    if (q.value){ q.value = ""; runSearch(); }
+    t.classList.remove('closed');
+    var head = t.querySelector('.bhead');
+    if (head) head.setAttribute('aria-expanded','true');
+    var y = t.getBoundingClientRect().top + window.pageYOffset - 78;
+    window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
+    try { history.replaceState(null, "", "#" + id); } catch(e){}
+  }
+  document.querySelectorAll('.years a, nav.catalog a').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = (a.getAttribute('href') || "").replace(/^#/, "");
+      if (!document.getElementById(id)) return;
+      e.preventDefault();
+      jumpTo(id);
+    });
+  });
+
+  /* 打印前先解除搜索过滤，避免只印出命中条目 */
+  var printBtn = document.getElementById('print');
+  printBtn.addEventListener('click', function(){
+    if (q.value){ q.value = ""; runSearch(); }
+  }, true);
+
+  load(); render();
+
+  /* 回到顶部 */
+  var topBtn = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    topBtn.classList.toggle('on', window.scrollY > 900);
+  }, { passive: true });
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
